@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Melting Moments | Sculptural &amp; Decorative Design Candle Studio</title>
+  <meta name="description" content="Handcrafted sculptural design candles for modern home decor, wedding favours, and bespoke gifting in India. Choose your wax shade and finish, and order directly on WhatsApp." />
+
+  <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#FAF7F2',
+            sand: '#F3EDE4',
+            charcoal: '#1F1C1A',
+            muted: '#6E655E',
+            terracotta: {
+              DEFAULT: '#B85D43',
+              dark: '#994A34',
+              light: '#D98A73'
+            },
+            olive: '#7A8268',
+            gold: '#C4A05A'
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-ivory text-charcoal font-sans antialiased selection:bg-terracotta/20 selection:text-charcoal">
+
+  <!-- ==================== 1. STICKY NAVBAR ==================== -->
+  <header class="sticky top-0 z-40 bg-ivory/95 backdrop-blur-md border-b border-charcoal/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between py-3.5">
+        <!-- Brand Logo -->
+        <a href="#top" class="flex items-center gap-3 group focus:outline-none">
+          <div class="w-10 h-10 rounded-full bg-sand border border-terracotta/30 flex items-center justify-center text-terracotta shadow-xs">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3c0 2.2-2.2 3.6-2.2 5.4a2.2 2.2 0 004.4 0C14.2 6.6 12 5.2 12 3z" />
+              <rect x="7" y="11" width="10" height="10" rx="2" />
+              <path stroke-linecap="round" d="M7 15h10" />
+            </svg>
+          </div>
+          <div class="leading-tight">
+            <span class="block font-serif font-bold text-2xl text-charcoal tracking-tight">Melting Moments</span>
+            <span class="block text-[10px] uppercase tracking-[0.22em] text-muted font-medium">Design Candle Studio</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden lg:flex items-center gap-8" aria-label="Primary Navigation">
+          <a href="#collection" class="text-sm font-medium text-muted hover:text-terracotta transition-colors">Collection</a>
+          <a href="#custom-orders" class="text-sm font-medium text-muted hover:text-terracotta transition-colors">Custom Orders</a>
+          <a href="#event-favours" class="text-sm font-medium text-muted hover:text-terracotta transition-colors">Event Favours</a>
+          <a href="#why-design" class="text-sm font-medium text-muted hover:text-terracotta transition-colors">Why Design Candles</a>
+        </nav>
+
+        <!-- Cart & Mobile Menu Controls -->
+        <div class="flex items-center gap-2.5">
+          <button
+            id="openCartBtn"
+            type="button"
+            class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-sand hover:bg-charcoal hover:text-ivory text-charcoal border border-charcoal/10 text-sm font-semibold transition-colors"
+            aria-label="Open Cart"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007z" />
+            </svg>
+            <span class="hidden sm:inline">Cart</span>
+            <span id="cartBadge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-terracotta text-white text-xs font-bold">0</span>
+          </button>
+
+          <button
+            id="mobileMenuBtn"
+            type="button"
+            class="lg:hidden p-2 rounded-xl text-charcoal hover:bg-sand focus:outline-none"
+            aria-label="Toggle Menu"
+            aria-expanded="false"
+          >
+            <svg id="menuIconOpen" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <svg id="menuIconClose" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-ivory border-t border-charcoal/10 px-4 pt-2 pb-4 space-y-1">
+      <a href="#collection" class="mobile-link block px-3 py-2.5 rounded-xl text-sm font-medium text-charcoal hover:bg-sand">Collection</a>
+      <a href="#custom-orders" class="mobile-link block px-3 py-2.5 rounded-xl text-sm font-medium text-charcoal hover:bg-sand">Custom Orders</a>
+      <a href="#event-favours" class="mobile-link block px-3 py-2.5 rounded-xl text-sm font-medium text-charcoal hover:bg-sand">Event Favours</a>
+      <a href="#why-design" class="mobile-link block px-3 py-2.5 rounded-xl text-sm font-medium text-charcoal hover:bg-sand">Why Design Candles</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ==================== 2. HERO SECTION ==================== -->
+    <section class="py-12 sm:py-16 lg:py-22 overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <!-- Left Editorial Copy -->
+          <div class="lg:col-span-6 space-y-6">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sand border border-gold/40 text-xs font-semibold uppercase tracking-[0.16em] text-muted">
+              <span class="w-1.5 h-1.5 rounded-full bg-terracotta"></span>
+              Sculptural Wax Art • Hand-Poured in India
+            </div>
+
+            <h1 class="font-serif font-bold text-4xl sm:text-5xl lg:text-[3.75rem] text-charcoal leading-[1.08] tracking-tight">
+              Sculptural Design Candles Crafted as <span class="italic text-terracotta font-medium">Living Art</span>
+            </h1>
+
+            <p class="text-base sm:text-lg text-muted leading-relaxed max-w-xl">
+              Elevate coffee tables, shelves, and celebration tables with architectural, unscented design candles. Hand-poured in a sturdy soy-beeswax blend and tailored to your exact interior palette.
+            </p>
+
+            <div class="flex flex-col sm:flex-row gap-3.5 pt-2">
+              <a href="#collection" class="inline-flex items-center justify-center px-7 py-3.5 rounded-full bg-terracotta hover:bg-terracotta-dark text-white font-semibold text-sm sm:text-base transition-colors shadow-sm">
+                Browse Designs
+                <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                </svg>
+              </a>
+              <button
+                type="button"
+                id="heroWhatsAppBtn"
+                class="inline-flex items-center justify-center px-7 py-3.5 rounded-full bg-sand hover:bg-charcoal hover:text-ivory text-charcoal border border-charcoal/15 font-semibold text-sm sm:text-base transition-colors"
+              >
+                Custom Design on WhatsApp
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Editorial Gallery Showcase -->
+          <div class="lg:col-span-6">
+            <div class="relative rounded-3xl bg-sand border border-charcoal/10 p-6 sm:p-8 shadow-lg">
+              <div class="grid grid-cols-3 gap-4 items-end">
+                <div class="bg-ivory rounded-2xl p-4 border border-charcoal/5 flex flex-col items-center">
+                  <div class="w-full aspect-square flex items-center justify-center" id="heroArt1"></div>
+                  <span class="text-[11px] font-medium text-muted mt-2">Bubble Cube</span>
+                </div>
+                <div class="bg-ivory rounded-2xl p-4 border border-charcoal/5 flex flex-col items-center -translate-y-3 shadow-sm">
+                  <div class="w-full aspect-square flex items-center justify-center" id="heroArt2"></div>
+                  <span class="text-[11px] font-medium text-muted mt-2">Ribbed Arch</span>
+                </div>
+                <div class="bg-ivory rounded-2xl p-4 border border-charcoal/5 flex flex-col items-center">
+                  <div class="w-full aspect-square flex items-center justify-center" id="heroArt3"></div>
+                  <span class="text-[11px] font-medium text-muted mt-2">Peony Blossom</span>
+                </div>
+              </div>
+              <div class="mt-6 pt-4 border-t border-charcoal/10 flex flex-wrap items-center justify-between gap-2 text-xs text-muted">
+                <span>7 Bespoke Wax Shades</span>
+                <span class="text-gold">•</span>
+                <span>Gold Leaf &amp; Pearl Finishes</span>
+                <span class="text-gold">•</span>
+                <span>100% Unscented Decor</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. WHY DESIGN CANDLES ==================== -->
+    <section id="why-design" class="bg-sand border-y border-charcoal/10 py-10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="bg-ivory/80 rounded-2xl p-5 border border-charcoal/5">
+            <span class="text-xs font-bold uppercase tracking-widest text-olive">01 / Material</span>
+            <h3 class="font-serif font-bold text-xl text-charcoal mt-1">Sculptural Soy-Beeswax</h3>
+            <p class="text-xs text-muted mt-1.5 leading-relaxed">Dense, chip-resistant wax blend formulated to hold crisp architectural lines and delicate floral petals.</p>
+          </div>
+          <div class="bg-ivory/80 rounded-2xl p-5 border border-charcoal/5">
+            <span class="text-xs font-bold uppercase tracking-widest text-olive">02 / Aesthetic</span>
+            <h3 class="font-serif font-bold text-xl text-charcoal mt-1">100% Unscented Decor</h3>
+            <p class="text-xs text-muted mt-1.5 leading-relaxed">Pure visual elegance made for dining tables, living rooms, and sensitive spaces with zero overwhelming odours.</p>
+          </div>
+          <div class="bg-ivory/80 rounded-2xl p-5 border border-charcoal/5">
+            <span class="text-xs font-bold uppercase tracking-widest text-olive">03 / Palette</span>
+            <h3 class="font-serif font-bold text-xl text-charcoal mt-1">Bespoke Wax Shades</h3>
+            <p class="text-xs text-muted mt-1.5 leading-relaxed">Hand-tinted in small batches across 7 curated studio colours, plus optional hand-applied gold leaf or pearl shimmer.</p>
+          </div>
+          <div class="bg-ivory/80 rounded-2xl p-5 border border-charcoal/5">
+            <span class="text-xs font-bold uppercase tracking-widest text-olive">04 / Ordering</span>
+            <h3 class="font-serif font-bold text-xl text-charcoal mt-1">Direct WhatsApp Studio</h3>
+            <p class="text-xs text-muted mt-1.5 leading-relaxed">Customise your pieces, review your live colour preview, and confirm directly with our studio on WhatsApp.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. CATALOGUE & FILTERING ==================== -->
+    <section id="collection" class="py-16 sm:py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-terracotta">The Gallery</span>
+          <h2 class="font-serif font-bold text-3xl sm:text-4xl text-charcoal mt-1.5">
+            Sculptural Design Collection
+          </h2>
+          <p class="text-sm sm:text-base text-muted mt-2">
+            Click <strong>Customise &amp; Add</strong> on any piece to preview it live in your chosen wax colour and finish.
+          </p>
+        </div>
+
+        <!-- Category Pills & Live Search -->
+        <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 mb-10">
+          <div id="categoryFilters" class="flex flex-wrap items-center gap-2">
+            <button type="button" data-category="All" class="filter-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-charcoal text-ivory transition-colors">All</button>
+            <button type="button" data-category="Sculptural" class="filter-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-sand text-charcoal hover:bg-charcoal/10 transition-colors">Sculptural</button>
+            <button type="button" data-category="Geometric & Bubble" class="filter-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-sand text-charcoal hover:bg-charcoal/10 transition-colors">Geometric &amp; Bubble</button>
+            <button type="button" data-category="Floral Forms" class="filter-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-sand text-charcoal hover:bg-charcoal/10 transition-colors">Floral Forms</button>
+            <button type="button" data-category="Gift Sets" class="filter-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-sand text-charcoal hover:bg-charcoal/10 transition-colors">Gift Sets</button>
+          </div>
+
+          <div class="relative w-full md:w-72">
+            <svg class="w-4 h-4 text-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+            </svg>
+            <input
+              type="text"
+              id="searchInput"
+              placeholder="Search candle designs..."
+              class="w-full pl-10 pr-4 py-2.5 rounded-full bg-white border border-charcoal/15 text-sm text-charcoal placeholder:text-muted/70 focus:outline-none focus:ring-2 focus:ring-terracotta/40 focus:border-terracotta"
+            />
+          </div>
+        </div>
+
+        <!-- Product Grid -->
+        <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+
+        <!-- Empty Search State -->
+        <div id="emptyState" class="hidden text-center py-14 bg-sand/70 rounded-3xl border border-charcoal/10">
+          <p class="font-serif font-bold text-2xl text-charcoal">No matching designs found</p>
+          <p class="text-sm text-muted mt-1">Try searching for Bubble, Arch, Peony, or Lotus.</p>
+          <button type="button" id="resetFiltersBtn" class="mt-4 px-5 py-2 rounded-full bg-terracotta text-white text-sm font-semibold hover:bg-terracotta-dark transition-colors">
+            Show All Designs
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. CUSTOM ORDERS CALLOUT ==================== -->
+    <section id="custom-orders" class="py-12 bg-charcoal text-ivory">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="space-y-1.5 text-center md:text-left">
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-gold">Bespoke Commissions</span>
+          <h2 class="font-serif font-bold text-2xl sm:text-3xl">Looking for a custom colour match for your decor?</h2>
+          <p class="text-sm text-ivory/75 max-w-2xl">Send us a photo of your room palette or table setting on WhatsApp and our studio will hand-tint your sculptural candles to match.</p>
+        </div>
+        <button
+          type="button"
+          id="customCommissionBtn"
+          class="shrink-0 px-7 py-3.5 rounded-full bg-terracotta hover:bg-terracotta-dark text-white text-sm font-semibold transition-colors shadow-md"
+        >
+          Share Palette on WhatsApp
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== 6. BULK & EVENT FAVOURS SECTION ==================== -->
+    <section id="event-favours" class="py-16 sm:py-20 bg-sand border-b border-charcoal/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <!-- Left Copy -->
+          <div class="lg:col-span-6 space-y-5">
+            <span class="text-xs font-bold uppercase tracking-[0.2em] text-terracotta">Bulk &amp; Event Favours</span>
+            <h2 class="font-serif font-bold text-3xl sm:text-4xl text-charcoal leading-tight">
+              Colour-Matched Return Gifts for Weddings, Baby Showers &amp; Corporate Events
+            </h2>
+            <p class="text-muted text-base leading-relaxed">
+              Give your guests a keepsake they will proudly display. Every bulk order is custom-tinted to your event theme and finished with satin ribbons and personalised thank-you tags.
+            </p>
+            <div class="grid grid-cols-2 gap-3 pt-1 text-xs sm:text-sm text-charcoal font-medium">
+              <div class="p-3.5 rounded-2xl bg-ivory border border-charcoal/5">Minimum 15 pieces</div>
+              <div class="p-3.5 rounded-2xl bg-ivory border border-charcoal/5">Custom ribbon &amp; tags</div>
+              <div class="p-3.5 rounded-2xl bg-ivory border border-charcoal/5">Theme colour matching</div>
+              <div class="p-3.5 rounded-2xl bg-ivory border border-charcoal/5">Pan-India safe shipping</div>
+            </div>
+          </div>
+
+          <!-- Right Quick Quote Form -->
+          <div class="lg:col-span-6">
+            <div class="bg-ivory rounded-3xl p-6 sm:p-8 border border-charcoal/10 shadow-sm">
+              <h3 class="font-serif font-bold text-2xl text-charcoal">Request an Event Quote</h3>
+              <p class="text-xs text-muted mt-1 mb-5">Your event requirements will open directly in WhatsApp for instant pricing.</p>
+
+              <form id="eventQuoteForm" class="space-y-4" novalidate>
+                <div>
+                  <label for="eventType" class="block text-xs font-semibold text-charcoal mb-1.5">Event Type *</label>
+                  <select id="eventType" required class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-charcoal/15 text-sm focus:outline-none focus:ring-2 focus:ring-terracotta/40">
+                    <option value="">Select event type...</option>
+                    <option value="Wedding Favours / Mehendi">Wedding Favours / Mehendi</option>
+                    <option value="Baby Shower / Naming Ceremony">Baby Shower / Naming Ceremony</option>
+                    <option value="Corporate Gifting / Launch">Corporate Gifting / Launch</option>
+                    <option value="Festive / Housewarming">Festive / Housewarming</option>
+                  </select>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="eventQty" class="block text-xs font-semibold text-charcoal mb-1.5">Approx. Quantity (Min 15) *</label>
+                    <input type="number" id="eventQty" min="15" value="30" required class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-charcoal/15 text-sm focus:outline-none focus:ring-2 focus:ring-terracotta/40" />
+                  </div>
+                  <div>
+                    <label for="eventColours" class="block text-xs font-semibold text-charcoal mb-1.5">Theme Colours *</label>
+                    <input type="text" id="eventColours" required placeholder="e.g., Ivory, Sage &amp; Gold" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-charcoal/15 text-sm focus:outline-none focus:ring-2 focus:ring-terracotta/40" />
+                  </div>
+                </div>
+
+                <div id="eventError" class="hidden text-xs text-red-700 bg-red-50 border border-red-200 rounded-xl px-3.5 py-2.5"></div>
+
+                <button type="submit" class="w-full py-3.5 rounded-full bg-charcoal hover:bg-terracotta text-ivory font-semibold text-sm transition-colors shadow-sm">
+                  Get Event Quote on WhatsApp &rarr;
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 7. FOOTER ==================== -->
+  <footer class="bg-ivory text-charcoal pt-12 pb-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-8 border-b border-charcoal/10">
+        <div>
+          <span class="font-serif font-bold text-2xl text-charcoal">Melting Moments</span>
+          <p class="text-xs uppercase tracking-[0.2em] text-muted mt-0.5">Design Candle Studio • Handcrafted in India</p>
+        </div>
+        <div class="flex flex-wrap gap-6 text-sm text-muted">
+          <a href="#collection" class="hover:text-terracotta transition-colors">Collection</a>
+          <a href="#custom-orders" class="hover:text-terracotta transition-colors">Custom Orders</a>
+          <a href="#event-favours" class="hover:text-terracotta transition-colors">Event Favours</a>
+          <a href="#why-design" class="hover:text-terracotta transition-colors">Why Design Candles</a>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-muted">
+        <p>&copy; <span id="yearNow"></span> Melting Moments — Design Candle Studio. All rights reserved.</p>
+        <p>Designed &amp; Developed by <span class="text-charcoal font-semibold">[Your Name]</span></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== FLOATING WHATSAPP BUTTON ==================== -->
+  <button
+    type="button"
+    id="floatingWhatsAppBtn"
+    aria-label="Chat with Melting Moments on WhatsApp"
+    class="fixed bottom-5 right-5 z-30 flex items-center gap-2 bg-[#25D366] hover:bg-[#1EBE5D] text-white px-4 py-3 rounded-full shadow-lg hover:shadow-xl transition-all"
+  >
+    <svg class="w-5 h-5 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+      <path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.88 11.88 0 005.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.18-3.47-8.42z"/>
+    </svg>
+    <span class="hidden sm:inline text-sm font-semibold">WhatsApp Studio</span>
+  </button>
+
+  <!-- ==================== 4. INTERACTIVE DESIGN CUSTOMISER MODAL ==================== -->
+  <div id="customModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-charcoal/60 backdrop-blur-xs overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="relative w-full max-w-2xl bg-ivory rounded-3xl shadow-2xl border border-charcoal/10 overflow-hidden my-8">
+      <button type="button" id="closeModalBtn" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-ivory/90 hover:bg-sand text-charcoal flex items-center justify-center border border-charcoal/10" aria-label="Close modal">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+      </button>
+
+      <div class="grid grid-cols-1 md:grid-cols-12">
+        <!-- Left: Live Colour-Changing SVG Preview + Ribbon Tag -->
+        <div class="md:col-span-5 bg-sand p-6 flex flex-col items-center justify-between gap-4">
+          <div class="w-full text-center">
+            <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-muted">Live Wax Preview</span>
+          </div>
+
+          <!-- Dynamic SVG Container -->
+          <div class="relative w-48 h-48 sm:w-52 sm:h-52 flex items-center justify-center">
+            <div id="modalSvgPreview" class="w-full h-full flex items-center justify-center transition-all duration-300"></div>
+          </div>
+
+          <!-- Live Gift Tag / Ribbon Preview -->
+          <div class="w-full bg-ivory rounded-2xl p-3.5 border border-gold/50 text-center shadow-xs">
+            <p class="text-[10px] uppercase tracking-[0.2em] text-muted">Gift Tag / Ribbon Note</p>
+            <p id="tagPreviewText" class="font-serif italic text-base text-charcoal mt-1 break-words">Handcrafted for You</p>
+            <p id="finishPreviewBadge" class="text-[11px] font-medium text-terracotta mt-1">Ivory Cream • Matte Smooth</p>
+          </div>
+        </div>
+
+        <!-- Right: Customisation Options -->
+        <div class="md:col-span-7 p-6 space-y-4">
+          <div>
+            <span id="modalCategory" class="text-[11px] font-bold uppercase tracking-widest text-terracotta"></span>
+            <h3 id="modalTitle" class="font-serif font-bold text-2xl sm:text-3xl text-charcoal leading-tight mt-0.5"></h3>
+            <p id="modalSpec" class="text-xs text-muted mt-1"></p>
+          </div>
+
+          <!-- Wax Shade Swatches -->
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-semibold text-charcoal">Wax Shade</span>
+              <span id="selectedShadeName" class="text-xs font-medium text-terracotta">Ivory Cream</span>
+            </div>
+            <div id="shadeSwatches" class="flex flex-wrap gap-2.5"></div>
+          </div>
+
+          <!-- Finish Selector Pills -->
+          <div>
+            <span class="block text-xs font-semibold text-charcoal mb-2">Surface Finish</span>
+            <div id="finishPills" class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <button type="button" data-finish="Matte Smooth" data-extra="0" class="finish-pill px-3 py-2 rounded-xl text-xs font-semibold border border-charcoal bg-charcoal text-ivory transition-colors">
+                Matte Smooth
+              </button>
+              <button type="button" data-finish="Gold Leaf Accent" data-extra="50" class="finish-pill px-3 py-2 rounded-xl text-xs font-semibold border border-charcoal/15 bg-white text-charcoal hover:border-terracotta transition-colors">
+                Gold Leaf (+₹50)
+              </button>
+              <button type="button" data-finish="Pearl Shimmer" data-extra="40" class="finish-pill px-3 py-2 rounded-xl text-xs font-semibold border border-charcoal/15 bg-white text-charcoal hover:border-terracotta transition-colors">
+                Pearl Shimmer (+₹40)
+              </button>
+            </div>
+          </div>
+
+          <!-- Optional Gift Tag / Ribbon Note -->
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <label for="tagNoteInput" class="text-xs font-semibold text-charcoal">Gift Tag / Ribbon Note (Optional)</label>
+              <span id="tagCharCount" class="text-[11px] text-muted">0/40</span>
+            </div>
+            <input
+              type="text"
+              id="tagNoteInput"
+              maxlength="40"
+              placeholder='e.g., "Warm Wishes — Riya &amp; Arjun"'
+              class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-charcoal/15 text-sm focus:outline-none focus:ring-2 focus:ring-terracotta/40"
+            />
+          </div>
+
+          <!-- Quantity & Live Price -->
+          <div class="flex items-center justify-between pt-2 border-t border-charcoal/10">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-semibold text-muted">Qty:</span>
+              <div class="inline-flex items-center rounded-full bg-white border border-charcoal/15">
+                <button type="button" id="modalQtyMinus" class="px-3 py-1 font-bold hover:text-terracotta">-</button>
+                <span id="modalQtyValue" class="px-2 text-sm font-semibold">1</span>
+                <button type="button" id="modalQtyPlus" class="px-3 py-1 font-bold hover:text-terracotta">+</button>
+              </div>
+            </div>
+            <div class="text-right">
+              <p class="text-[11px] text-muted">Total</p>
+              <p id="modalTotalPrice" class="font-serif font-bold text-2xl text-charcoal">₹0</p>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+            <button type="button" id="modalAddToCartBtn" class="w-full py-3 rounded-full bg-terracotta hover:bg-terracotta-dark text-white text-sm font-semibold transition-colors shadow-sm">
+              Add to Cart
+            </button>
+            <button type="button" id="modalOrderWhatsAppBtn" class="w-full py-3 rounded-full bg-charcoal hover:bg-charcoal/90 text-ivory text-sm font-semibold transition-colors">
+              Order This on WhatsApp
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 6. PERSISTENT SLIDE-OUT CART DRAWER ==================== -->
+  <div id="cartOverlay" class="fixed inset-0 z-50 hidden bg-charcoal/50 backdrop-blur-xs">
+    <aside class="absolute right-0 top-0 h-full w-full max-w-md bg-ivory shadow-2xl flex flex-col">
+      <!-- Drawer Header -->
+      <div class="p-5 border-b border-charcoal/10 flex items-center justify-between bg-sand/70">
+        <div>
+          <h3 class="font-serif font-bold text-2xl text-charcoal">Your Design Cart</h3>
+          <p id="drawerCountText" class="text-xs text-muted">0 items</p>
+        </div>
+        <button type="button" id="closeCartBtn" class="w-9 h-9 rounded-full bg-ivory hover:bg-charcoal hover:text-ivory text-charcoal flex items-center justify-center border border-charcoal/10 transition-colors" aria-label="Close Cart">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
+      </div>
+
+      <!-- Scrollable Cart Items + Customer Details -->
+      <div class="flex-1 overflow-y-auto p-5 space-y-5">
+        <div id="cartItemsList" class="space-y-3"></div>
+
+        <!-- Customer Details Form -->
+        <div id="cartCustomerForm" class="hidden pt-4 border-t border-charcoal/10 space-y-3">
+          <h4 class="font-serif font-bold text-lg text-charcoal">Delivery Details</h4>
+          <input type="text" id="custName" placeholder="Full Name *" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-charcoal/15 text-sm focus:outline-none focus:ring-2 focus:ring-terracotta/40" />
+          <input type="text" id="custPhoneCity" placeholder="Phone / City *" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-charcoal/15 text-sm focus:outline-none focus:ring-2 focus:ring-terracotta/40" />
+          <textarea id="custAddress" rows="2" placeholder="Delivery Address *" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-charcoal/15 text-sm focus:outline-none focus:ring-2 focus:ring-terracotta/40 resize-none"></textarea>
+          <div id="cartFormError" class="hidden text-xs text-red-700 bg-red-50 border border-red-200 rounded-xl px-3 py-2"></div>
+        </div>
+      </div>
+
+      <!-- Drawer Footer -->
+      <div id="cartFooter" class="p-5 border-t border-charcoal/10 bg-sand/70 space-y-3">
+        <div class="flex items-center justify-between">
+          <span class="text-sm text-muted">Total</span>
+          <span id="cartTotalAmount" class="font-serif font-bold text-2xl text-charcoal">₹0</span>
+        </div>
+        <button type="button" id="confirmWhatsAppOrderBtn" class="w-full py-3.5 rounded-full bg-terracotta hover:bg-terracotta-dark text-white font-semibold text-sm transition-colors shadow-md">
+          Confirm Order on WhatsApp
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 hidden bg-charcoal text-ivory px-5 py-3 rounded-full text-sm font-medium shadow-xl"></div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    // =========================================================================
+    // CONFIGURATION — Edit WhatsApp number, wax shades, and products here
+    // Format: Country code + 10-digit number (no '+' sign, no spaces)
+    // =========================================================================
+    const MELTING_MOMENTS_WHATSAPP = "910000000000";
+
+    const WAX_SHADES = [
+      { name: "Ivory Cream", hex: "#F2E9DC", stroke: "#C9BDA9" },
+      { name: "Terracotta Clay", hex: "#C46D53", stroke: "#8E4732" },
+      { name: "Sage Mist", hex: "#9AA892", stroke: "#697562" },
+      { name: "Dusty Rose", hex: "#D4A5A5", stroke: "#9C6E6E" },
+      { name: "Butter Yellow", hex: "#EED68A", stroke: "#B89D4D" },
+      { name: "Charcoal Matte", hex: "#3A3633", stroke: "#1F1C1A" },
+      { name: "Pearl Marble", hex: "#E6E4E1", stroke: "#B5B0A8" }
+    ];
+
+    // Add an optional `image: "https://..."` URL to any product to use a real photo on cards
+    const PRODUCTS = [
+      {
+        id: "bubble-cube",
+        name: "Signature Bubble Cube",
+        category: "Geometric & Bubble",
+        price: 349,
+        dimensions: "6 × 6 cm",
+        spec: "100% Sculptural Soy-Beeswax Blend | Unscented Decor Piece",
+        shape: "bubble",
+        defaultShade: "Ivory Cream",
+        image: ""
+      },
+      {
+        id: "ribbed-arch",
+        name: "Ribbed Architectural Arch",
+        category: "Sculptural",
+        price: 549,
+        dimensions: "11 × 8 cm",
+        spec: "100% Sculptural Soy-Beeswax Blend | Unscented Decor Piece",
+        shape: "arch",
+        defaultShade: "Terracotta Clay",
+        image: ""
+      },
+      {
+        id: "twisted-tapers",
+        name: "Twisted Taper Pair",
+        category: "Sculptural",
+        price: 499,
+        dimensions: "22 cm (Set of 2)",
+        spec: "100% Sculptural Soy-Beeswax Blend | Unscented Decor Piece",
+        shape: "taper",
+        defaultShade: "Sage Mist",
+        image: ""
+      },
+      {
+        id: "peony-blossom",
+        name: "Peony Blossom Sculpture",
+        category: "Floral Forms",
+        price: 429,
+        dimensions: "8 × 5 cm",
+        spec: "100% Sculptural Soy-Beeswax Blend | Unscented Decor Piece",
+        shape: "peony",
+        defaultShade: "Dusty Rose",
+        image: ""
+      },
+      {
+        id: "knot-sculpture",
+        name: "Modern Knot Sculpture",
+        category: "Geometric & Bubble",
+        price: 479,
+        dimensions: "7.5 × 7.5 cm",
+        spec: "100% Sculptural Soy-Beeswax Blend | Unscented Decor Piece",
+        shape: "knot",
+        defaultShade: "Butter Yellow",
+        image: ""
+      },
+      {
+        id: "silhouette-pillar",
+        name: "Minimalist Silhouette Pillar",
+        category: "Sculptural",
+        price: 649,
+        dimensions: "12 × 6 cm",
+        spec: "100% Sculptural Soy-Beeswax Blend | Unscented Decor Piece",
+        shape: "silhouette",
+        defaultShade: "Charcoal Matte",
+        image: ""
+      },
+      {
+        id: "wave-column",
+        name: "Fluted Wave Column",
+        category: "Geometric & Bubble",
+        price: 599,
+        dimensions: "14 × 6.5 cm",
+        spec: "100% Sculptural Soy-Beeswax Blend | Unscented Decor Piece",
+        shape: "wave",
+        defaultShade: "Pearl Marble",
+        image: ""
+      },
+      {
+        id: "festive-lotus-box",
+        name: "Festive Lotus Gift Box",
+        category: "Gift Sets",
+        price: 1499,
+        dimensions: "Set of 3 Lotus Pieces",
+        spec: "100% Sculptural Soy-Beeswax Blend | Unscented Decor Piece",
+        shape: "lotus",
+        defaultShade: "Terracotta Clay",
+        image: ""
+      }
+    ];
+
+    // =========================================================================
+    // BESPOKE INLINE SVG GENERATOR (Dynamically updates with Wax Shade & Finish)
+    // =========================================================================
+    function getCandleSVG(shape, shadeObj, finish = "Matte Smooth") {
+      const fill = shadeObj.hex;
+      const stroke = shadeObj.stroke;
+      const goldOverlay =
+        finish === "Gold Leaf Accent"
+          ? `<g opacity="0.85">
+               <path d="M58 62 L70 56 L66 72 Z" fill="#D4AF37"/>
+               <path d="M126 112 L138 106 L132 124 Z" fill="#D4AF37"/>
+               <circle cx="96" cy="94" r="3" fill="#E6C567"/>
+             </g>`
+          : "";
+      const pearlOverlay =
+        finish === "Pearl Shimmer"
+          ? `<g opacity="0.55">
+               <ellipse cx="82" cy="78" rx="14" ry="26" fill="#FFFFFF" transform="rotate(-18 82 78)"/>
+               <circle cx="122" cy="68" r="3.5" fill="#FFFFFF"/>
+               <circle cx="114" cy="128" r="2.5" fill="#FFFFFF"/>
+             </g>`
+          : "";
+
+      let body = "";
+      switch (shape) {
+        case "bubble":
+          body = `
+            <line x1="100" y1="34" x2="100" y2="52" stroke="#4A423D" stroke-width="2.5" stroke-linecap="round"/>
+            <g fill="${fill}" stroke="${stroke}" stroke-width="1.6">
+              <circle cx="72" cy="76" r="19"/><circle cx="100" cy="76" r="19"/><circle cx="128" cy="76" r="19"/>
+              <circle cx="72" cy="104" r="19"/><circle cx="100" cy="104" r="19"/><circle cx="128" cy="104" r="19"/>
+              <circle cx="72" cy="132" r="19"/><circle cx="100" cy="132" r="19"/><circle cx="128" cy="132" r="19"/>
+            </g>`;
+          break;
+        case "arch":
+          body = `
+            <line x1="100" y1="26" x2="100" y2="44" stroke="#4A423D" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M56 154 V92 A44 44 0 0 1 144 92 V154 Z" fill="${fill}" stroke="${stroke}" stroke-width="1.8"/>
+            <path d="M72 154 V95 A28 28 0 0 1 128 95 V154" fill="none" stroke="${stroke}" stroke-width="1.5" opacity="0.7"/>
+            <path d="M86 154 V98 A14 14 0 0 1 114 98 V154" fill="none" stroke="${stroke}" stroke-width="1.5" opacity="0.7"/>`;
+          break;
+        case "taper":
+          body = `
+            <line x1="78" y1="22" x2="78" y2="36" stroke="#4A423D" stroke-width="2" stroke-linecap="round"/>
+            <line x1="122" y1="28" x2="122" y2="42" stroke="#4A423D" stroke-width="2" stroke-linecap="round"/>
+            <path d="M70 156 C64 136 88 122 72 102 C62 84 86 70 74 42 C74 36 82 36 82 42 C92 70 70 84 82 102 C94 122 74 136 84 156 Z" fill="${fill}" stroke="${stroke}" stroke-width="1.6"/>
+            <path d="M114 156 C108 136 132 122 116 102 C106 84 130 70 118 46 C118 40 126 40 126 46 C136 70 114 84 126 102 C138 122 118 136 128 156 Z" fill="${fill}" stroke="${stroke}" stroke-width="1.6"/>`;
+          break;
+        case "peony":
+          body = `
+            <line x1="100" y1="44" x2="100" y2="62" stroke="#4A423D" stroke-width="2.2" stroke-linecap="round"/>
+            <g fill="${fill}" stroke="${stroke}" stroke-width="1.5">
+              <ellipse cx="100" cy="112" rx="48" ry="26"/>
+              <ellipse cx="74" cy="100" rx="24" ry="18" transform="rotate(-22 74 100)"/>
+              <ellipse cx="126" cy="100" rx="24" ry="18" transform="rotate(22 126 100)"/>
+              <ellipse cx="100" cy="88" rx="30" ry="20"/>
+              <ellipse cx="100" cy="82" rx="18" ry="13"/>
+            </g>`;
+          break;
+        case "knot":
+          body = `
+            <line x1="100" y1="36" x2="100" y2="54" stroke="#4A423D" stroke-width="2.4" stroke-linecap="round"/>
+            <g fill="${fill}" stroke="${stroke}" stroke-width="1.8">
+              <rect x="58" y="64" width="84" height="30" rx="15" transform="rotate(-28 100 79)"/>
+              <rect x="58" y="100" width="84" height="30" rx="15" transform="rotate(28 100 115)"/>
+              <circle cx="100" cy="98" r="24"/>
+            </g>`;
+          break;
+        case "silhouette":
+          body = `
+            <line x1="100" y1="24" x2="100" y2="40" stroke="#4A423D" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M74 44 C74 44 126 44 126 44 C132 68 122 86 116 98 C126 114 134 134 128 156 L72 156 C66 134 74 114 84 98 C78 86 68 68 74 44 Z" fill="${fill}" stroke="${stroke}" stroke-width="1.8"/>
+            <path d="M84 98 Q100 105 116 98" fill="none" stroke="${stroke}" stroke-width="1.4" opacity="0.6"/>`;
+          break;
+        case "wave":
+          body = `
+            <line x1="100" y1="24" x2="100" y2="42" stroke="#4A423D" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M72 44 C64 62 78 78 70 98 C62 118 76 136 70 156 L130 156 C136 136 122 118 130 98 C138 78 124 62 130 44 Z" fill="${fill}" stroke="${stroke}" stroke-width="1.8"/>
+            <path d="M88 44 C82 64 94 80 86 98 C78 118 92 136 86 156" fill="none" stroke="${stroke}" stroke-width="1.4" opacity="0.65"/>
+            <path d="M112 44 C106 64 118 80 110 98 C102 118 116 136 110 156" fill="none" stroke="${stroke}" stroke-width="1.4" opacity="0.65"/>`;
+          break;
+        case "lotus":
+        default:
+          body = `
+            <line x1="100" y1="42" x2="100" y2="58" stroke="#4A423D" stroke-width="2.2" stroke-linecap="round"/>
+            <g fill="${fill}" stroke="${stroke}" stroke-width="1.6">
+              <path d="M100 138 C64 138 48 116 54 96 C72 102 86 116 100 138 Z"/>
+              <path d="M100 138 C136 138 152 116 146 96 C128 102 114 116 100 138 Z"/>
+              <path d="M100 138 C72 126 68 92 80 72 C92 84 98 106 100 138 Z"/>
+              <path d="M100 138 C128 126 132 92 120 72 C108 84 102 106 100 138 Z"/>
+              <path d="M100 58 C114 82 114 114 100 138 C86 114 86 82 100 58 Z"/>
+            </g>`;
+          break;
+      }
+
+      return `
+        <svg viewBox="0 0 200 185" class="w-full h-full drop-shadow-sm" aria-hidden="true">
+          <ellipse cx="100" cy="162" rx="48" ry="8" fill="#1F1C1A" opacity="0.08"/>
+          ${body}
+          ${goldOverlay}
+          ${pearlOverlay}
+        </svg>`;
+    }
+
+    // State
+    let activeCategory = "All";
+    let searchQuery = "";
+    let currentProduct = null;
+    let selectedShade = WAX_SHADES[0];
+    let selectedFinish = { name: "Matte Smooth", extra: 0 };
+    let modalQty = 1;
+    let cart = [];
+
+    try {
+      cart = JSON.parse(localStorage.getItem("mm_design_cart_v1")) || [];
+    } catch {
+      cart = [];
+    }
+
+    function openWhatsApp(msg) {
+      window.open(`https://wa.me/${MELTING_MOMENTS_WHATSAPP}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
+    }
+
+    function showToast(text) {
+      const el = document.getElementById("toast");
+      el.textContent = text;
+      el.classList.remove("hidden");
+      clearTimeout(window._t);
+      window._t = setTimeout(() => el.classList.add("hidden"), 2500);
+    }
+
+    function saveCart() {
+      try {
+        localStorage.setItem("mm_design_cart_v1", JSON.stringify(cart));
+      } catch {}
+      renderCart();
+    }
+
+    // Render Product Grid
+    function renderProducts() {
+      const grid = document.getElementById("productGrid");
+      const empty = document.getElementById("emptyState");
+
+      const list = PRODUCTS.filter((p) => {
+        const matchCat = activeCategory === "All" || p.category === activeCategory;
+        const q = searchQuery.toLowerCase();
+        const matchQ = !q || p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      if (list.length === 0) {
+        grid.innerHTML = "";
+        empty.classList.remove("hidden");
+        return;
+      }
+
+      empty.classList.add("hidden");
+      grid.innerHTML = list
+        .map((p) => {
+          const shade = WAX_SHADES.find((s) => s.name === p.defaultShade) || WAX_SHADES[0];
+          const visual = p.image
+            ? `<img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover" onerror="this.style.display='none'" />`
+            : `<div class="w-40 h-40">${getCandleSVG(p.shape, shade, "Matte Smooth")}</div>`;
+
+          return `
+            <article class="bg-sand/70 rounded-3xl border border-charcoal/10 overflow-hidden hover:shadow-md transition-all flex flex-col">
+              <div class="relative aspect-[4/3] bg-ivory flex items-center justify-center p-4 border-b border-charcoal/5">
+                ${visual}
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-sand/90 text-[11px] font-semibold text-charcoal border border-charcoal/10">
+                  ${p.dimensions}
+                </span>
+              </div>
+              <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+                <div>
+                  <p class="text-[11px] font-bold uppercase tracking-wider text-terracotta">${p.category}</p>
+                  <h3 class="font-serif font-bold text-xl text-charcoal mt-0.5">${p.name}</h3>
+                  <p class="text-[11px] text-muted mt-1 leading-relaxed">${p.spec}</p>
+                </div>
+                <div class="space-y-2.5">
+                  <div class="flex items-baseline justify-between">
+                    <span class="font-serif font-bold text-2xl text-charcoal">₹${p.price}</span>
+                    <span class="text-[11px] text-olive font-medium">7 Wax Shades</span>
+                  </div>
+                  <div class="grid grid-cols-1 gap-2">
+                    <button type="button" onclick="openCustomiser('${p.id}')" class="w-full py-2.5 rounded-full bg-terracotta hover:bg-terracotta-dark text-white text-xs sm:text-sm font-semibold transition-colors">
+                      Customise &amp; Add
+                    </button>
+                    <button type="button" onclick="buyNowWhatsApp('${p.id}')" class="w-full py-2 rounded-full bg-ivory hover:bg-charcoal hover:text-ivory text-charcoal border border-charcoal/15 text-xs font-semibold transition-colors">
+                      Buy Now (WhatsApp)
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    // Single-Item Quick Buy on WhatsApp
+    window.buyNowWhatsApp = function (id) {
+      const p = PRODUCTS.find((x) => x.id === id);
+      if (!p) return;
+      const msg = [
+        "Hello Melting Moments Studio!",
+        "",
+        "I would like to order this design candle:",
+        `*Design:* ${p.name} (${p.dimensions})`,
+        `*Wax Colour:* ${p.defaultShade}`,
+        `*Finish:* Matte Smooth`,
+        `*Price:* ₹${p.price}`,
+        "",
+        "Please confirm availability and payment details."
+      ].join("\n");
+      openWhatsApp(msg);
+    };
+
+    // Open Design Customiser Modal
+    window.openCustomiser = function (id) {
+      const p = PRODUCTS.find((x) => x.id === id);
+      if (!p) return;
+      currentProduct = p;
+      selectedShade = WAX_SHADES.find((s) => s.name === p.defaultShade) || WAX_SHADES[0];
+      selectedFinish = { name: "Matte Smooth", extra: 0 };
+      modalQty = 1;
+
+      document.getElementById("modalCategory").textContent = p.category;
+      document.getElementById("modalTitle").textContent = p.name;
+      document.getElementById("modalSpec").textContent = `${p.dimensions} • ${p.spec}`;
+      document.getElementById("tagNoteInput").value = "";
+      document.getElementById("tagCharCount").textContent = "0/40";
+
+      // Reset finish pills UI
+      document.querySelectorAll(".finish-pill").forEach((btn, idx) => {
+        btn.className =
+          idx === 0
+            ? "finish-pill px-3 py-2 rounded-xl text-xs font-semibold border border-charcoal bg-charcoal text-ivory transition-colors"
+            : "finish-pill px-3 py-2 rounded-xl text-xs font-semibold border border-charcoal/15 bg-white text-charcoal hover:border-terracotta transition-colors";
+      });
+
+      renderSwatches();
+      updateModalPreview();
+
+      const modal = document.getElementById("customModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    };
+
+    function closeCustomiser() {
+      const modal = document.getElementById("customModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function renderSwatches() {
+      const wrap = document.getElementById("shadeSwatches");
+      wrap.innerHTML = WAX_SHADES.map((s) => {
+        const active = s.name === selectedShade.name;
+        return `
+          <button
+            type="button"
+            title="${s.name}"
+            aria-label="Select ${s.name}"
+            onclick="selectWaxShade('${s.name}')"
+            class="w-8 h-8 rounded-full transition-transform ${active ? "ring-2 ring-offset-2 ring-terracotta scale-110" : "ring-1 ring-charcoal/20 hover:scale-105"}"
+            style="background-color: ${s.hex};"
+          ></button>
+        `;
+      }).join("");
+    }
+
+    window.selectWaxShade = function (name) {
+      selectedShade = WAX_SHADES.find((s) => s.name === name) || WAX_SHADES[0];
+      renderSwatches();
+      updateModalPreview();
+    };
+
+    function updateModalPreview() {
+      if (!currentProduct) return;
+      const note = document.getElementById("tagNoteInput").value.trim();
+      const unitPrice = currentProduct.price + selectedFinish.extra;
+
+      document.getElementById("selectedShadeName").textContent = selectedShade.name;
+      document.getElementById("modalSvgPreview").innerHTML = getCandleSVG(currentProduct.shape, selectedShade, selectedFinish.name);
+      document.getElementById("tagPreviewText").textContent = note || "Handcrafted for You";
+      document.getElementById("finishPreviewBadge").textContent = `${selectedShade.name} • ${selectedFinish.name}`;
+      document.getElementById("tagCharCount").textContent = `${document.getElementById("tagNoteInput").value.length}/40`;
+      document.getElementById("modalQtyValue").textContent = String(modalQty);
+      document.getElementById("modalTotalPrice").textContent = `₹${unitPrice * modalQty}`;
+    }
+
+    // Cart Rendering
+    function renderCart() {
+      const count = cart.reduce((sum, i) => sum + i.qty, 0);
+      const total = cart.reduce((sum, i) => sum + i.unitPrice * i.qty, 0);
+
+      document.getElementById("cartBadge").textContent = String(count);
+      document.getElementById("drawerCountText").textContent = `${count} ${count === 1 ? "item" : "items"}`;
+      document.getElementById("cartTotalAmount").textContent = `₹${total}`;
+
+      const listEl = document.getElementById("cartItemsList");
+      const formEl = document.getElementById("cartCustomerForm");
+      const footerEl = document.getElementById("cartFooter");
+
+      if (cart.length === 0) {
+        listEl.innerHTML = `
+          <div class="text-center py-12">
+            <p class="font-serif font-bold text-xl text-charcoal">Your cart is empty</p>
+            <p class="text-xs text-muted mt-1">Select a sculptural candle and choose your favourite wax shade.</p>
+          </div>`;
+        formEl.classList.add("hidden");
+        footerEl.classList.add("hidden");
+        return;
+      }
+
+      formEl.classList.remove("hidden");
+      footerEl.classList.remove("hidden");
+
+      listEl.innerHTML = cart
+        .map((item, idx) => {
+          const shadeObj = WAX_SHADES.find((s) => s.name === item.shade) || WAX_SHADES[0];
+          return `
+            <div class="p-3.5 rounded-2xl bg-white border border-charcoal/10 flex gap-3 items-center">
+              <div class="w-16 h-16 rounded-xl bg-sand p-1.5 shrink-0 flex items-center justify-center">
+                ${getCandleSVG(item.shape, shadeObj, item.finish)}
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-start justify-between gap-2">
+                  <h4 class="font-serif font-bold text-base text-charcoal truncate">${item.name}</h4>
+                  <button type="button" onclick="removeCartItem(${idx})" class="text-muted hover:text-red-600 text-base leading-none" aria-label="Remove">&times;</button>
+                </div>
+                <p class="text-[11px] text-muted">${item.shade} • ${item.finish}</p>
+                ${item.tagNote ? `<p class="text-[11px] text-terracotta font-medium truncate">Tag: "${item.tagNote}"</p>` : ""}
+                <div class="flex items-center justify-between mt-2">
+                  <div class="inline-flex items-center rounded-full bg-sand border border-charcoal/10 text-xs">
+                    <button type="button" onclick="changeCartQty(${idx}, -1)" class="px-2.5 py-0.5 font-bold">-</button>
+                    <span class="px-1.5 font-semibold">${item.qty}</span>
+                    <button type="button" onclick="changeCartQty(${idx}, 1)" class="px-2.5 py-0.5 font-bold">+</button>
+                  </div>
+                  <span class="font-semibold text-sm text-charcoal">₹${item.unitPrice * item.qty}</span>
+                </div>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    window.changeCartQty = function (idx, delta) {
+      if (!cart[idx]) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      saveCart();
+    };
+
+    window.removeCartItem = function (idx) {
+      cart.splice(idx, 1);
+      saveCart();
+    };
+
+    // Init App
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("yearNow").textContent = new Date().getFullYear();
+
+      // Render Hero Editorial SVGs
+      document.getElementById("heroArt1").innerHTML = getCandleSVG("bubble", WAX_SHADES[0], "Matte Smooth");
+      document.getElementById("heroArt2").innerHTML = getCandleSVG("arch", WAX_SHADES[1], "Gold Leaf Accent");
+      document.getElementById("heroArt3").innerHTML = getCandleSVG("peony", WAX_SHADES[3], "Pearl Shimmer");
+
+      renderProducts();
+      renderCart();
+
+      // Mobile menu
+      const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+      const mobileMenu = document.getElementById("mobileMenu");
+      mobileMenuBtn.addEventListener("click", () => {
+        const hidden = mobileMenu.classList.toggle("hidden");
+        document.getElementById("menuIconOpen").classList.toggle("hidden", !hidden);
+        document.getElementById("menuIconClose").classList.toggle("hidden", hidden);
+      });
+      document.querySelectorAll(".mobile-link").forEach((l) =>
+        l.addEventListener("click", () => mobileMenu.classList.add("hidden"))
+      );
+
+      // Category Filters
+      document.querySelectorAll(".filter-pill").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeCategory = btn.dataset.category;
+          document.querySelectorAll(".filter-pill").forEach((b) => {
+            const isActive = b.dataset.category === activeCategory;
+            b.className = isActive
+              ? "filter-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-charcoal text-ivory transition-colors"
+              : "filter-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-sand text-charcoal hover:bg-charcoal/10 transition-colors";
+          });
+          renderProducts();
+        });
+      });
+
+      // Live Search
+      document.getElementById("searchInput").addEventListener("input", (e) => {
+        searchQuery = e.target.value.trim();
+        renderProducts();
+      });
+
+      document.getElementById("resetFiltersBtn").addEventListener("click", () => {
+        activeCategory = "All";
+        searchQuery = "";
+        document.getElementById("searchInput").value = "";
+        document.querySelector('.filter-pill[data-category="All"]').click();
+      });
+
+      // Modal Controls
+      document.getElementById("closeModalBtn").addEventListener("click", closeCustomiser);
+      document.getElementById("customModal").addEventListener("click", (e) => {
+        if (e.target.id === "customModal") closeCustomiser();
+      });
+
+      document.querySelectorAll(".finish-pill").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          selectedFinish = { name: btn.dataset.finish, extra: Number(btn.dataset.extra || 0) };
+          document.querySelectorAll(".finish-pill").forEach((b) => {
+            const active = b.dataset.finish === selectedFinish.name;
+            b.className = active
+              ? "finish-pill px-3 py-2 rounded-xl text-xs font-semibold border border-charcoal bg-charcoal text-ivory transition-colors"
+              : "finish-pill px-3 py-2 rounded-xl text-xs font-semibold border border-charcoal/15 bg-white text-charcoal hover:border-terracotta transition-colors";
+          });
+          updateModalPreview();
+        });
+      });
+
+      document.getElementById("tagNoteInput").addEventListener("input", updateModalPreview);
+      document.getElementById("modalQtyMinus").addEventListener("click", () => {
+        if (modalQty > 1) {
+          modalQty--;
+          updateModalPreview();
+        }
+      });
+      document.getElementById("modalQtyPlus").addEventListener("click", () => {
+        modalQty++;
+        updateModalPreview();
+      });
+
+      // Modal Add to Cart
+      document.getElementById("modalAddToCartBtn").addEventListener("click", () => {
+        if (!currentProduct) return;
+        cart.push({
+          id: currentProduct.id,
+          name: currentProduct.name,
+          shape: currentProduct.shape,
+          shade: selectedShade.name,
+          finish: selectedFinish.name,
+          tagNote: document.getElementById("tagNoteInput").value.trim(),
+          unitPrice: currentProduct.price + selectedFinish.extra,
+          qty: modalQty
+        });
+        saveCart();
+        closeCustomiser();
+        showToast(`${currentProduct.name} added to cart!`);
+      });
+
+      // Modal Direct WhatsApp Order
+      document.getElementById("modalOrderWhatsAppBtn").addEventListener("click", () => {
+        if (!currentProduct) return;
+        const note = document.getElementById("tagNoteInput").value.trim();
+        const unitPrice = currentProduct.price + selectedFinish.extra;
+        const msg = [
+          "Hello Melting Moments Studio!",
+          "",
+          "*Custom Design Candle Order*",
+          `*Design:* ${currentProduct.name} (${currentProduct.dimensions})`,
+          `*Wax Colour:* ${selectedShade.name}`,
+          `*Finish:* ${selectedFinish.name}`,
+          note ? `*Tag Note:* "${note}"` : "*Tag Note:* None",
+          `*Qty:* ${modalQty}`,
+          `*Total:* ₹${unitPrice * modalQty}`,
+          "",
+          "Please confirm my order!"
+        ].join("\n");
+        openWhatsApp(msg);
+      });
+
+      // Cart Drawer Controls
+      const cartOverlay = document.getElementById("cartOverlay");
+      document.getElementById("openCartBtn").addEventListener("click", () => cartOverlay.classList.remove("hidden"));
+      document.getElementById("closeCartBtn").addEventListener("click", () => cartOverlay.classList.add("hidden"));
+      cartOverlay.addEventListener("click", (e) => {
+        if (e.target.id === "cartOverlay") cartOverlay.classList.add("hidden");
+      });
+
+      // Confirm Cart Order on WhatsApp
+      document.getElementById("confirmWhatsAppOrderBtn").addEventListener("click", () => {
+        const name = document.getElementById("custName").value.trim();
+        const phoneCity = document.getElementById("custPhoneCity").value.trim();
+        const address = document.getElementById("custAddress").value.trim();
+        const err = document.getElementById("cartFormError");
+
+        if (!name || !phoneCity || !address) {
+          err.textContent = "Please fill in your Name, Phone/City, and Delivery Address.";
+          err.classList.remove("hidden");
+          return;
+        }
+        err.classList.add("hidden");
+
+        let grandTotal = 0;
+        const lines = cart.map((item, i) => {
+          const lineTotal = item.unitPrice * item.qty;
+          grandTotal += lineTotal;
+          let txt = `${i + 1}. *${item.name}*\n   Wax Colour: ${item.shade} | Finish: ${item.finish}\n   Qty: ${item.qty} × ₹${item.unitPrice} = ₹${lineTotal}`;
+          if (item.tagNote) txt += `\n   Tag Note: "${item.tagNote}"`;
+          return txt;
+        });
+
+        const msg = [
+          "Hello Melting Moments Studio!",
+          "I would like to confirm my design candle order:",
+          "",
+          ...lines,
+          "",
+          `*Total Amount:* ₹${grandTotal}`,
+          "",
+          "*Customer Details*",
+          `Name: ${name}`,
+          `Phone / City: ${phoneCity}`,
+          `Address: ${address}`
+        ].join("\n");
+
+        openWhatsApp(msg);
+      });
+
+      // Event Favours Quote Form
+      document.getElementById("eventQuoteForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const type = document.getElementById("eventType").value;
+        const qty = document.getElementById("eventQty").value;
+        const colours = document.getElementById("eventColours").value.trim();
+        const err = document.getElementById("eventError");
+
+        if (!type || !qty || Number(qty) < 15 || !colours) {
+          err.textContent = "Please select an Event Type, enter Quantity (min 15), and specify Theme Colours.";
+          err.classList.remove("hidden");
+          return;
+        }
+        err.classList.add("hidden");
+
+        const msg = [
+          "Hello Melting Moments Studio!",
+          "",
+          "*Bulk / Event Favours Quote Request*",
+          `*Event Type:* ${type}`,
+          `*Approx. Quantity:* ${qty} candles`,
+          `*Theme Colours:* ${colours}`
+        ].join("\n");
+        openWhatsApp(msg);
+      });
+
+      // Quick WhatsApp Buttons
+      const openStudioChat = () =>
+        openWhatsApp("Hello Melting Moments Studio! I would like to inquire about custom sculptural design candles.");
+      document.getElementById("heroWhatsAppBtn").addEventListener("click", openStudioChat);
+      document.getElementById("customCommissionBtn").addEventListener("click", openStudioChat);
+      document.getElementById("floatingWhatsAppBtn").addEventListener("click", openStudioChat);
+    });
+  </script>
+</body>
+</html>
