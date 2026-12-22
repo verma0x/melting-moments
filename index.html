@@ -41,7 +41,6 @@
 
   <!-- Custom Studio Animations & Micro-interactions -->
   <style>
-    /* Ambient drifting golden glow orbs in Hero */
     @keyframes driftOrb {
       0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.35; }
       50% { transform: translate(18px, -22px) scale(1.08); opacity: 0.55; }
@@ -51,7 +50,6 @@
       pointer-events: none;
     }
 
-    /* Rising warm golden dust particles */
     .dust-particle {
       position: absolute;
       border-radius: 9999px;
@@ -67,7 +65,6 @@
       100% { transform: translateY(-190px) translateX(24px) scale(1.2); opacity: 0; }
     }
 
-    /* Gentle levitating float for Hero sculptural cards */
     @keyframes floatSoft {
       0%, 100% { transform: translateY(0px); }
       50% { transform: translateY(-8px); }
@@ -80,7 +77,6 @@
     .hero-float-2 { animation: floatSoftCenter 6.2s ease-in-out infinite 0.4s; }
     .hero-float-3 { animation: floatSoft 5.8s ease-in-out infinite 0.9s; }
 
-    /* Scroll Reveal Animation */
     .reveal {
       opacity: 0;
       transform: translateY(22px);
@@ -91,7 +87,6 @@
       transform: translateY(0);
     }
 
-    /* Modal pop-in transition */
     #customModal {
       opacity: 0;
       transition: opacity 0.25s ease;
@@ -109,7 +104,6 @@
       opacity: 1;
     }
 
-    /* Cart Drawer slide-in transition */
     #cartOverlay {
       opacity: 0;
       transition: opacity 0.25s ease;
@@ -125,7 +119,6 @@
       transform: translateX(0);
     }
 
-    /* Subtle hover shine for primary buttons */
     .btn-shine {
       position: relative;
       overflow: hidden;
@@ -145,7 +138,6 @@
       left: 140%;
     }
 
-    /* Product card SVG zoom on hover */
     .studio-card .card-visual {
       transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -153,7 +145,6 @@
       transform: scale(1.07);
     }
 
-    /* Floating WhatsApp subtle pulse glow */
     @keyframes waPulse {
       0%, 100% { box-shadow: 0 10px 25px rgba(37, 211, 102, 0.35), 0 0 0 0 rgba(37, 211, 102, 0.45); }
       50% { box-shadow: 0 14px 30px rgba(37, 211, 102, 0.42), 0 0 0 10px rgba(37, 211, 102, 0); }
@@ -162,7 +153,6 @@
       animation: waPulse 2.8s ease-in-out infinite;
     }
 
-    /* Subtle toast slide */
     @keyframes toastPop {
       from { opacity: 0; transform: translate(-50%, 12px); }
       to { opacity: 1; transform: translate(-50%, 0); }
@@ -171,7 +161,6 @@
       animation: toastPop 0.25s ease-out forwards;
     }
 
-    /* Respect reduced motion preferences */
     @media (prefers-reduced-motion: reduce) {
       .ambient-orb, .dust-particle, .hero-float-1, .hero-float-2, .hero-float-3, .wa-pulse, .toast-anim, .glow-text, .float-gentle, .page-view.active {
         animation: none !important;
@@ -186,7 +175,6 @@
       }
     }
 
-    /* Refined warm glowing text shimmer */
     @keyframes warmTextGlow {
       0%, 100% {
         text-shadow: 0 0 10px rgba(184, 93, 67, 0.22), 0 0 22px rgba(196, 160, 90, 0.16);
@@ -199,7 +187,6 @@
       animation: warmTextGlow 3.6s ease-in-out infinite;
     }
 
-    /* Gentle floating utility for showcase cards & icons */
     @keyframes gentleFloat {
       0%, 100% { transform: translateY(0); }
       50% { transform: translateY(-7px); }
@@ -210,11 +197,7 @@
     .float-gentle-delay {
       animation: gentleFloat 5.6s ease-in-out infinite 0.7s;
     }
-    .float-gentle-delay-2 {
-      animation: gentleFloat 5.9s ease-in-out infinite 1.3s;
-    }
 
-    /* Smooth SPA Page Transition */
     .page-view {
       display: none;
     }
@@ -234,7 +217,6 @@
   <header class="sticky top-0 z-40 bg-ivory/95 backdrop-blur-md border-b border-charcoal/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between py-3.5">
-        <!-- Brand Logo -->
         <a href="#home" data-page-link="home" class="flex items-center gap-3 group focus:outline-none">
           <div class="w-10 h-10 rounded-full bg-sand border border-terracotta/30 flex items-center justify-center text-terracotta shadow-xs transition-transform duration-300 group-hover:scale-105">
             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
@@ -249,14 +231,12 @@
           </div>
         </a>
 
-        <!-- Desktop Navigation -->
         <nav class="hidden lg:flex items-center gap-7" aria-label="Primary Navigation">
           <a href="#home" data-page-link="home" class="nav-tab text-sm font-semibold text-terracotta transition-colors">Home</a>
           <a href="#candles" data-page-link="candles" class="nav-tab text-sm font-medium text-muted hover:text-terracotta transition-colors">Candles</a>
           <a href="#gift-hampers" data-page-link="gift-hampers" class="nav-tab text-sm font-medium text-muted hover:text-terracotta transition-colors">Gift Hampers</a>
         </nav>
 
-        <!-- Cart & Mobile Menu Controls -->
         <div class="flex items-center gap-2.5">
           <button
             id="openCartBtn"
@@ -289,7 +269,6 @@
       </div>
     </div>
 
-    <!-- Mobile Dropdown -->
     <div id="mobileMenu" class="hidden lg:hidden bg-ivory border-t border-charcoal/10 px-4 pt-2 pb-4 space-y-1">
       <a href="#home" data-page-link="home" class="mobile-link block px-3 py-2.5 rounded-xl text-sm font-medium text-charcoal hover:bg-sand">Home</a>
       <a href="#candles" data-page-link="candles" class="mobile-link block px-3 py-2.5 rounded-xl text-sm font-medium text-charcoal hover:bg-sand">Candles</a>
@@ -298,9 +277,8 @@
   </header>
 
   <main id="top">
-    <!-- ==================== PAGE 1: HOME (CLEAN OVERVIEW ONLY) ==================== -->
+    <!-- ==================== PAGE 1: HOME ==================== -->
     <div id="page-home" class="page-view active">
-      <!-- HERO SECTION -->
       <section class="relative py-12 sm:py-16 lg:py-24 overflow-hidden">
         <div class="ambient-orb absolute -top-20 right-10 w-80 h-80 rounded-full bg-gold/25 blur-3xl"></div>
         <div class="ambient-orb absolute bottom-0 -left-16 w-72 h-72 rounded-full bg-terracotta/15 blur-3xl" style="animation-delay: 3s;"></div>
@@ -308,7 +286,6 @@
 
         <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            <!-- Left Editorial Copy -->
             <div class="lg:col-span-6 space-y-6">
               <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sand border border-gold/40 text-xs font-semibold uppercase tracking-[0.16em] text-muted">
                 <span class="w-1.5 h-1.5 rounded-full bg-terracotta animate-pulse"></span>
@@ -336,7 +313,6 @@
               </div>
             </div>
 
-            <!-- Right Editorial Gallery Showcase -->
             <div class="lg:col-span-6">
               <div class="relative rounded-3xl bg-sand border border-charcoal/10 p-6 sm:p-8 shadow-lg">
                 <div class="grid grid-cols-3 gap-4 items-end">
@@ -354,18 +330,18 @@
                   </div>
                 </div>
                 <div class="mt-6 pt-4 border-t border-charcoal/10 flex flex-wrap items-center justify-between gap-2 text-xs text-muted">
-                <span>7 Bespoke Wax Shades</span>
-                <span class="text-gold">•</span>
-                <span>Gold Leaf &amp; Pearl Finishes</span>
-                <span class="text-gold">•</span>
-                <span>Curated Gift Hampers</span>
+                  <span>7 Bespoke Wax Shades</span>
+                  <span class="text-gold">•</span>
+                  <span>Gold Leaf &amp; Pearl Finishes</span>
+                  <span class="text-gold">•</span>
+                  <span>Curated Gift Hampers</span>
+                </div>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- CATEGORY OVERVIEW CARDS (NAVIGATE TO SEPARATE PAGES) -->
       <section class="py-14 sm:py-20 bg-sand border-y border-charcoal/10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div class="reveal text-center max-w-2xl mx-auto mb-12">
@@ -379,7 +355,6 @@
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-7 max-w-4xl mx-auto">
-            <!-- Candles Preview Card -->
             <button type="button" data-page-link="candles" class="float-gentle text-left bg-ivory rounded-3xl p-7 border border-charcoal/10 shadow-xs hover:shadow-xl hover:-translate-y-2 transition-all duration-300 group flex flex-col justify-between">
               <div>
                 <div class="w-14 h-14 rounded-2xl bg-sand border border-gold/40 flex items-center justify-center text-terracotta mb-5 group-hover:scale-110 transition-transform">
@@ -399,7 +374,6 @@
               </span>
             </button>
 
-            <!-- Gift Hampers Preview Card -->
             <button type="button" data-page-link="gift-hampers" class="float-gentle-delay text-left bg-ivory rounded-3xl p-7 border border-charcoal/10 shadow-xs hover:shadow-xl hover:-translate-y-2 transition-all duration-300 group flex flex-col justify-between">
               <div>
                 <div class="w-14 h-14 rounded-2xl bg-sand border border-gold/40 flex items-center justify-center text-terracotta mb-5 group-hover:scale-110 transition-transform">
@@ -421,7 +395,6 @@
         </div>
       </section>
 
-      <!-- BRIEF STUDIO OVERVIEW -->
       <section class="py-12">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -449,7 +422,6 @@
         </div>
       </section>
 
-      <!-- BESPOKE CALLOUT -->
       <section class="py-12 bg-charcoal text-ivory">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
           <div class="space-y-1.5 text-center md:text-left">
@@ -482,7 +454,6 @@
             </p>
           </div>
 
-          <!-- Category Pills & Live Search -->
           <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 mb-10">
             <div id="categoryFilters" class="flex flex-wrap items-center gap-2">
               <button type="button" data-category="All" class="filter-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-charcoal text-ivory transition-all duration-200">All</button>
@@ -538,7 +509,7 @@
     </div>
   </main>
 
-  <!-- ==================== 7. FOOTER ==================== -->
+  <!-- ==================== FOOTER ==================== -->
   <footer class="bg-ivory text-charcoal pt-12 pb-8 border-t border-charcoal/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-8 border-b border-charcoal/10">
@@ -581,7 +552,6 @@
       </button>
 
       <div class="grid grid-cols-1 md:grid-cols-12">
-        <!-- Left: Live Colour-Changing SVG Preview + Ribbon Tag -->
         <div class="md:col-span-5 bg-sand p-6 flex flex-col items-center justify-between gap-4">
           <div class="w-full text-center">
             <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-muted">Live Wax Preview</span>
@@ -598,7 +568,6 @@
           </div>
         </div>
 
-        <!-- Right: Customisation Options -->
         <div class="md:col-span-7 p-6 space-y-4">
           <div>
             <span id="modalCategory" class="text-[11px] font-bold uppercase tracking-widest text-terracotta"></span>
@@ -606,7 +575,6 @@
             <p id="modalSpec" class="text-xs text-muted mt-1"></p>
           </div>
 
-          <!-- Wax Shade Swatches -->
           <div>
             <div class="flex items-center justify-between mb-2">
               <span class="text-xs font-semibold text-charcoal">Wax Shade</span>
@@ -615,7 +583,6 @@
             <div id="shadeSwatches" class="flex flex-wrap gap-2.5"></div>
           </div>
 
-          <!-- Finish Selector Pills -->
           <div>
             <span class="block text-xs font-semibold text-charcoal mb-2">Surface Finish</span>
             <div id="finishPills" class="grid grid-cols-1 sm:grid-cols-3 gap-2">
@@ -631,7 +598,6 @@
             </div>
           </div>
 
-          <!-- Optional Gift Tag / Ribbon Note -->
           <div>
             <div class="flex items-center justify-between mb-1.5">
               <label for="tagNoteInput" class="text-xs font-semibold text-charcoal">Gift Tag / Ribbon Note (Optional)</label>
@@ -646,7 +612,6 @@
             />
           </div>
 
-          <!-- Quantity & Live Price -->
           <div class="flex items-center justify-between pt-2 border-t border-charcoal/10">
             <div class="flex items-center gap-2">
               <span class="text-xs font-semibold text-muted">Qty:</span>
@@ -662,7 +627,6 @@
             </div>
           </div>
 
-          <!-- Action Buttons -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
             <button type="button" id="modalAddToCartBtn" class="btn-shine w-full py-3 rounded-full bg-terracotta hover:bg-terracotta-dark text-white text-sm font-semibold transition-colors shadow-sm">
               Add to Cart
@@ -679,7 +643,6 @@
   <!-- ==================== PERSISTENT SLIDE-OUT CART DRAWER ==================== -->
   <div id="cartOverlay" class="fixed inset-0 z-50 hidden bg-charcoal/50 backdrop-blur-xs">
     <aside class="cart-panel absolute right-0 top-0 h-full w-full max-w-md bg-ivory shadow-2xl flex flex-col">
-      <!-- Drawer Header -->
       <div class="p-5 border-b border-charcoal/10 flex items-center justify-between bg-sand/70">
         <div>
           <h3 class="font-serif font-bold text-2xl text-charcoal">Your Design Cart</h3>
@@ -690,11 +653,9 @@
         </button>
       </div>
 
-      <!-- Scrollable Cart Items + Customer Details -->
       <div class="flex-1 overflow-y-auto p-5 space-y-5">
         <div id="cartItemsList" class="space-y-3"></div>
 
-        <!-- Customer Details Form -->
         <div id="cartCustomerForm" class="hidden pt-4 border-t border-charcoal/10 space-y-3">
           <h4 class="font-serif font-bold text-lg text-charcoal">Delivery Details</h4>
           <input type="text" id="custName" placeholder="Full Name *" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-charcoal/15 text-sm focus:outline-none focus:ring-2 focus:ring-terracotta/40" />
@@ -704,7 +665,6 @@
         </div>
       </div>
 
-      <!-- Drawer Footer -->
       <div id="cartFooter" class="p-5 border-t border-charcoal/10 bg-sand/70 space-y-3">
         <div class="flex items-center justify-between">
           <span class="text-sm text-muted">Total</span>
@@ -722,11 +682,7 @@
 
   <!-- ==================== JAVASCRIPT ==================== -->
   <script>
-    // =========================================================================
-    // CONFIGURATION — Edit WhatsApp number, wax shades, and products here
-    // Format: Country code + 10-digit number (no '+' sign, no spaces)
-    // =========================================================================
-    const MELTING_MOMENTS_WHATSAPP = "910000000000";
+    const MELTING_MOMENTS_WHATSAPP = "917484040012";
 
     const WAX_SHADES = [
       { name: "Ivory Cream", hex: "#F2E9DC", stroke: "#C9BDA9" },
@@ -738,7 +694,7 @@
       { name: "Pearl Marble", hex: "#E6E4E1", stroke: "#B5B0A8" }
     ];
 
-    // Add an optional `image: "images/your-photo.jpg"` URL to any product to use a real photo on cards
+    const IMG_DIR = "images/";
     const PRODUCTS = [
       {
         id: "bubble-cube",
@@ -749,7 +705,7 @@
         spec: "100% Sculptural Soy-Beeswax Blend | Unscented Decor Piece",
         shape: "bubble",
         defaultShade: "Ivory Cream",
-        image: ""
+        image: IMG_DIR + "WhatsApp Image 2026-12-20 at 11.26.16.jpeg"
       },
       {
         id: "ribbed-arch",
@@ -760,18 +716,18 @@
         spec: "100% Sculptural Soy-Beeswax Blend | Unscented Decor Piece",
         shape: "arch",
         defaultShade: "Terracotta Clay",
-        image: ""
+        image: IMG_DIR + "WhatsApp Image 2026-12-20 at 11.26.05 (1).jpeg"
       },
       {
         id: "twisted-tapers",
-        name: "Twisted Taper Pair",
+        name: "Layered Gel Glass Candle",
         category: "Sculptural",
         price: 499,
-        dimensions: "22 cm (Set of 2)",
-        spec: "100% Sculptural Soy-Beeswax Blend | Unscented Decor Piece",
+        dimensions: "Glass Votive",
+        spec: "Hand-poured layered wax & gel glass decor candle",
         shape: "taper",
         defaultShade: "Sage Mist",
-        image: ""
+        image: IMG_DIR + "WhatsApp Image 2026-12-20 at 11.26.10.jpeg"
       },
       {
         id: "peony-blossom",
@@ -782,51 +738,51 @@
         spec: "100% Sculptural Soy-Beeswax Blend | Unscented Decor Piece",
         shape: "peony",
         defaultShade: "Dusty Rose",
-        image: ""
+        image: IMG_DIR + "WhatsApp Image 2026-12-20 at 11.26.12.jpeg"
       },
       {
         id: "knot-sculpture",
-        name: "Modern Knot Sculpture",
+        name: "Pastel Floral Clay Diyas",
         category: "Geometric & Bubble",
         price: 479,
-        dimensions: "7.5 × 7.5 cm",
-        spec: "100% Sculptural Soy-Beeswax Blend | Unscented Decor Piece",
+        dimensions: "Set of 2 Diyas",
+        spec: "Handcrafted terracotta diyas with sculpted floral wax",
         shape: "knot",
         defaultShade: "Butter Yellow",
-        image: ""
+        image: IMG_DIR + "WhatsApp Image 2026-12-20 at 11.26.16 (1).jpeg"
       },
       {
         id: "silhouette-pillar",
-        name: "Minimalist Silhouette Pillar",
+        name: "Iced Coffee Gel Candle",
         category: "Sculptural",
         price: 649,
-        dimensions: "12 × 6 cm",
-        spec: "100% Sculptural Soy-Beeswax Blend | Unscented Decor Piece",
+        dimensions: "Glass Mug",
+        spec: "Layered coffee & cream wax aesthetic candle",
         shape: "silhouette",
         defaultShade: "Charcoal Matte",
-        image: ""
+        image: IMG_DIR + "WhatsApp Image 2026-12-20 at 11.26.15.jpeg"
       },
       {
         id: "wave-column",
-        name: "Fluted Wave Column",
+        name: "Shubh Labh & Lotus Set",
         category: "Geometric & Bubble",
         price: 599,
-        dimensions: "14 × 6.5 cm",
-        spec: "100% Sculptural Soy-Beeswax Blend | Unscented Decor Piece",
+        dimensions: "3-Piece Festive Set",
+        spec: "Shubh Labh glass votives paired with floating lotus candle",
         shape: "wave",
         defaultShade: "Pearl Marble",
-        image: ""
+        image: IMG_DIR + "WhatsApp Image 2026-12-20 at 11.26.15 (2).jpeg"
       },
       {
         id: "festive-lotus-box",
-        name: "Festive Lotus Gift Box",
+        name: "Festive Diya & Rose Gift Box",
         category: "Floral Forms",
         price: 1499,
-        dimensions: "Set of 3 Lotus Pieces",
-        spec: "100% Sculptural Soy-Beeswax Blend | Unscented Decor Piece",
+        dimensions: "Gift Box",
+        spec: "Handcrafted rose sculpture & decorated diyas in ribbon box",
         shape: "lotus",
         defaultShade: "Terracotta Clay",
-        image: ""
+        image: IMG_DIR + "WhatsApp Image 2026-12-20 at 11.26.07.jpeg"
       },
       {
         id: "laddoo-pineapple-duo",
@@ -837,7 +793,7 @@
         spec: "Handpoured festive novelty candles in clear ribbon box",
         shape: "bubble",
         defaultShade: "Butter Yellow",
-        image: ""
+        image: IMG_DIR + "WhatsApp Image 2026-12-20 at 11.26.03.jpeg"
       },
       {
         id: "mocha-bliss-cup",
@@ -848,18 +804,18 @@
         spec: "Warm Vanilla, Rich Chocolate & Soothing Cinnamon style",
         shape: "silhouette",
         defaultShade: "Terracotta Clay",
-        image: ""
+        image: IMG_DIR + "WhatsApp Image 2026-12-20 at 11.26.08.jpeg"
       },
       {
         id: "beer-scented-candle",
-        name: "Beer Scented Glass Candle",
+        name: "Moodbooster Trio & Diffuser",
         category: "Studio Favorites",
         price: 279,
-        dimensions: "Frosted Gel Glass",
-        spec: "Refreshing golden layered gel & frothy wax top",
+        dimensions: "Candle + Diffuser + Bouquet",
+        spec: "Beer-style glass candle, ceramic diffuser & scented bouquet",
         shape: "wave",
         defaultShade: "Butter Yellow",
-        image: ""
+        image: IMG_DIR + "WhatsApp Image 2026-12-20 at 11.26.13 (1).jpeg"
       },
       {
         id: "ceramic-diffuser-set",
@@ -870,7 +826,7 @@
         spec: "Terracotta ceramic aroma oil burner with floral wax melts",
         shape: "arch",
         defaultShade: "Terracotta Clay",
-        image: ""
+        image: IMG_DIR + "WhatsApp Image 2026-12-20 at 11.26.10 (1).jpeg"
       }
     ];
 
@@ -880,6 +836,7 @@
         name: "₹699 Gift Hamper",
         badge: "Everyday Festive",
         price: 699,
+        image: IMG_DIR + "WhatsApp Image 2026-12-20 at 11.26.03 (1).jpeg",
         items: [
           "Oil Burner with 1 Tea Light Candle (1 set)",
           "Marble Flower Candle (1 piece)",
@@ -895,6 +852,7 @@
         name: "Compact Hamper",
         badge: "With Dry Fruits",
         price: 729,
+        image: IMG_DIR + "WhatsApp Image 2026-12-20 at 11.26.13 (2).jpeg",
         items: [
           "Dry Fruits – 3 Types (curated selection)",
           "Handmade Chocolates – 2 Types",
@@ -910,6 +868,7 @@
         name: "₹799 Gift Hamper",
         badge: "Popular Choice",
         price: 799,
+        image: IMG_DIR + "WhatsApp Image 2026-12-20 at 11.26.09.jpeg",
         items: [
           "Oil Burner with 1 Tea Light Candle (1 set)",
           "Marble Flower Candle (1 piece)",
@@ -925,6 +884,7 @@
         name: "Classic Hamper",
         badge: "Bestseller",
         price: 899,
+        image: IMG_DIR + "WhatsApp Image 2026-12-20 at 11.26.14.jpeg",
         items: [
           "Dry Fruits – 3 Types (curated selection)",
           "Handmade Chocolates – 2 Types",
@@ -939,6 +899,7 @@
         name: "₹999 Gift Hamper",
         badge: "Signature Wooden Box",
         price: 999,
+        image: IMG_DIR + "WhatsApp Image 2026-12-20 at 11.26.12 (3).jpeg",
         items: [
           "Oil Burner with 1 Tea Light & Marble Flower Candle",
           "Wax Melt Pack (25 pcs) & Shubh Labh Set (2 pcs)",
@@ -953,6 +914,7 @@
         name: "Premium Hamper",
         badge: "Luxury Edition",
         price: 1099,
+        image: IMG_DIR + "WhatsApp Image 2026-12-20 at 11.26.14 (1).jpeg",
         items: [
           "Dry Fruits – 4 Types (premium selection)",
           "Handmade Chocolates – 2 Types",
@@ -963,9 +925,6 @@
       }
     ];
 
-    // =========================================================================
-    // BESPOKE INLINE SVG GENERATOR (Dynamically updates with Wax Shade & Finish)
-    // =========================================================================
     function getCandleSVG(shape, shadeObj, finish = "Matte Smooth") {
       const fill = shadeObj.hex;
       const stroke = shadeObj.stroke;
@@ -1067,7 +1026,6 @@
         </svg>`;
     }
 
-    // State
     let activeCategory = "All";
     let searchQuery = "";
     let currentProduct = null;
@@ -1103,7 +1061,6 @@
       renderCart();
     }
 
-    // Initialize floating warm dust particles in hero
     function initHeroDust() {
       const container = document.getElementById("heroDust");
       if (!container) return;
@@ -1121,7 +1078,6 @@
       }
     }
 
-    // Scroll reveal IntersectionObserver
     let revealObserver;
     function initScrollReveal() {
       revealObserver = new IntersectionObserver(
@@ -1138,7 +1094,6 @@
       document.querySelectorAll(".reveal:not(.in-view)").forEach((el) => revealObserver.observe(el));
     }
 
-    // Render Product Grid
     function renderProducts() {
       const grid = document.getElementById("productGrid");
       const empty = document.getElementById("emptyState");
@@ -1160,13 +1115,14 @@
       grid.innerHTML = list
         .map((p, idx) => {
           const shade = WAX_SHADES.find((s) => s.name === p.defaultShade) || WAX_SHADES[0];
+          const fallbackSvg = getCandleSVG(p.shape, shade, "Matte Smooth").replace(/"/g, "&quot;");
           const visual = p.image
-            ? `<img src="${p.image}" alt="${p.name}" class="card-visual w-full h-full object-cover" onerror="this.style.display='none'" />`
+            ? `<img src="${p.image}" alt="${p.name}" loading="lazy" class="card-visual w-full h-full object-cover" onerror="this.outerHTML='<div class=\\'card-visual w-40 h-40\\'>${fallbackSvg}</div>'" />`
             : `<div class="card-visual w-40 h-40">${getCandleSVG(p.shape, shade, "Matte Smooth")}</div>`;
 
           return `
             <article class="studio-card reveal bg-sand/70 rounded-3xl border border-charcoal/10 overflow-hidden hover:shadow-lg hover:-translate-y-1 transition-all duration-300 flex flex-col" style="transition-delay: ${Math.min(idx * 55, 280)}ms;">
-              <div class="relative aspect-[4/3] bg-ivory flex items-center justify-center p-4 border-b border-charcoal/5 overflow-hidden">
+              <div class="relative aspect-[4/3] bg-ivory flex items-center justify-center border-b border-charcoal/5 overflow-hidden">
                 ${visual}
                 <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-sand/90 text-[11px] font-semibold text-charcoal border border-charcoal/10">
                   ${p.dimensions}
@@ -1198,13 +1154,11 @@
         })
         .join("");
 
-      // Observe newly rendered cards for smooth scroll reveal
       if (revealObserver) {
         grid.querySelectorAll(".reveal").forEach((el) => revealObserver.observe(el));
       }
     }
 
-    // Single-Item Quick Buy on WhatsApp
     window.buyNowWhatsApp = function (id) {
       const p = PRODUCTS.find((x) => x.id === id);
       if (!p) return;
@@ -1222,7 +1176,6 @@
       openWhatsApp(msg);
     };
 
-    // Open Design Customiser Modal
     window.openCustomiser = function (id) {
       const p = PRODUCTS.find((x) => x.id === id);
       if (!p) return;
@@ -1379,7 +1332,6 @@
       saveCart();
     };
 
-    // SPA Page Navigation
     function showPage(pageId) {
       const valid = ["home", "candles", "gift-hampers"];
       const target = valid.includes(pageId) ? pageId : "home";
@@ -1401,38 +1353,45 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    // Render Gift Hampers Page
     function renderHampers() {
       const grid = document.getElementById("hampersGrid");
       if (!grid) return;
       grid.innerHTML = HAMPERS.map(
         (h) => `
-          <article class="bg-ivory rounded-3xl p-6 sm:p-7 border border-charcoal/10 shadow-xs hover:shadow-lg hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between gap-5">
+          <article class="studio-card bg-ivory rounded-3xl overflow-hidden border border-charcoal/10 shadow-xs hover:shadow-lg hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
             <div>
-              <div class="flex items-center justify-between gap-2 mb-3">
-                <span class="px-3 py-1 rounded-full bg-sand border border-gold/40 text-[11px] font-semibold uppercase tracking-wider text-muted">${h.badge}</span>
-                <span class="font-serif font-bold text-3xl text-terracotta">₹${h.price}</span>
+              ${
+                h.image
+                  ? `<div class="aspect-[4/3] bg-sand overflow-hidden border-b border-charcoal/5"><img src="${h.image}" alt="${h.name}" loading="lazy" class="card-visual w-full h-full object-cover" onerror="this.parentElement.style.display='none'" /></div>`
+                  : ""
+              }
+              <div class="p-6 sm:p-7">
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <span class="px-3 py-1 rounded-full bg-sand border border-gold/40 text-[11px] font-semibold uppercase tracking-wider text-muted">${h.badge}</span>
+                  <span class="font-serif font-bold text-3xl text-terracotta">₹${h.price}</span>
+                </div>
+                <h3 class="font-serif font-bold text-2xl text-charcoal">${h.name}</h3>
+                <p class="text-[11px] font-bold uppercase tracking-widest text-olive mt-4 mb-2">What's Inside</p>
+                <ul class="space-y-1.5 text-sm text-muted">
+                  ${h.items.map((it) => `<li class="flex items-start gap-2"><span class="text-gold mt-1">•</span><span>${it}</span></li>`).join("")}
+                </ul>
               </div>
-              <h3 class="font-serif font-bold text-2xl text-charcoal">${h.name}</h3>
-              <p class="text-[11px] font-bold uppercase tracking-widest text-olive mt-4 mb-2">What's Inside</p>
-              <ul class="space-y-1.5 text-sm text-muted">
-                ${h.items.map((it) => `<li class="flex items-start gap-2"><span class="text-gold mt-1">•</span><span>${it}</span></li>`).join("")}
-              </ul>
             </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2 border-t border-charcoal/10">
-              <button type="button" onclick="addSimpleItem('hamper', '${h.id}')" class="btn-shine w-full py-2.5 rounded-full bg-terracotta hover:bg-terracotta-dark text-white text-xs sm:text-sm font-semibold transition-colors">
-                Add to Cart
-              </button>
-              <button type="button" onclick="orderSimpleWhatsApp('hamper', '${h.id}')" class="w-full py-2.5 rounded-full bg-sand hover:bg-charcoal hover:text-ivory text-charcoal border border-charcoal/15 text-xs sm:text-sm font-semibold transition-colors">
-                WhatsApp Order
-              </button>
+            <div class="px-6 sm:px-7 pb-6 sm:pb-7">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-3 border-t border-charcoal/10">
+                <button type="button" onclick="addSimpleItem('hamper', '${h.id}')" class="btn-shine w-full py-2.5 rounded-full bg-terracotta hover:bg-terracotta-dark text-white text-xs sm:text-sm font-semibold transition-colors">
+                  Add to Cart
+                </button>
+                <button type="button" onclick="orderSimpleWhatsApp('hamper', '${h.id}')" class="w-full py-2.5 rounded-full bg-sand hover:bg-charcoal hover:text-ivory text-charcoal border border-charcoal/15 text-xs sm:text-sm font-semibold transition-colors">
+                  WhatsApp Order
+                </button>
+              </div>
             </div>
           </article>
         `
       ).join("");
     }
 
-    // Add Hamper directly to Cart
     window.addSimpleItem = function (type, id) {
       const src = HAMPERS.find((x) => x.id === id);
       if (!src) return;
@@ -1465,11 +1424,9 @@
       openWhatsApp(msg);
     };
 
-    // Init App
     document.addEventListener("DOMContentLoaded", () => {
       document.getElementById("yearNow").textContent = new Date().getFullYear();
 
-      // Render Hero Editorial SVGs
       document.getElementById("heroArt1").innerHTML = getCandleSVG("bubble", WAX_SHADES[0], "Matte Smooth");
       document.getElementById("heroArt2").innerHTML = getCandleSVG("arch", WAX_SHADES[1], "Gold Leaf Accent");
       document.getElementById("heroArt3").innerHTML = getCandleSVG("peony", WAX_SHADES[3], "Pearl Shimmer");
@@ -1480,13 +1437,11 @@
       renderHampers();
       renderCart();
 
-      // Route to hash on initial load
       const initialHash = window.location.hash.replace("#", "");
       if (["home", "candles", "gift-hampers"].includes(initialHash)) {
         showPage(initialHash);
       }
 
-      // Bind all SPA page navigation links & buttons
       document.querySelectorAll("[data-page-link]").forEach((el) => {
         el.addEventListener("click", (e) => {
           e.preventDefault();
@@ -1495,7 +1450,6 @@
         });
       });
 
-      // Mobile menu
       const mobileMenuBtn = document.getElementById("mobileMenuBtn");
       const mobileMenu = document.getElementById("mobileMenu");
       mobileMenuBtn.addEventListener("click", () => {
@@ -1507,7 +1461,6 @@
         l.addEventListener("click", () => mobileMenu.classList.add("hidden"))
       );
 
-      // Category Filters
       document.querySelectorAll(".filter-pill").forEach((btn) => {
         btn.addEventListener("click", () => {
           activeCategory = btn.dataset.category;
@@ -1521,7 +1474,6 @@
         });
       });
 
-      // Live Search
       document.getElementById("searchInput").addEventListener("input", (e) => {
         searchQuery = e.target.value.trim();
         renderProducts();
@@ -1534,7 +1486,6 @@
         document.querySelector('.filter-pill[data-category="All"]').click();
       });
 
-      // Modal Controls
       document.getElementById("closeModalBtn").addEventListener("click", closeCustomiser);
       document.getElementById("customModal").addEventListener("click", (e) => {
         if (e.target.id === "customModal") closeCustomiser();
@@ -1565,7 +1516,6 @@
         updateModalPreview();
       });
 
-      // Modal Add to Cart
       document.getElementById("modalAddToCartBtn").addEventListener("click", () => {
         if (!currentProduct) return;
         cart.push({
@@ -1583,7 +1533,6 @@
         showToast(`${currentProduct.name} added to cart!`);
       });
 
-      // Modal Direct WhatsApp Order
       document.getElementById("modalOrderWhatsAppBtn").addEventListener("click", () => {
         if (!currentProduct) return;
         const note = document.getElementById("tagNoteInput").value.trim();
@@ -1604,14 +1553,12 @@
         openWhatsApp(msg);
       });
 
-      // Cart Drawer Controls
       document.getElementById("openCartBtn").addEventListener("click", openCartDrawer);
       document.getElementById("closeCartBtn").addEventListener("click", closeCartDrawer);
       document.getElementById("cartOverlay").addEventListener("click", (e) => {
         if (e.target.id === "cartOverlay") closeCartDrawer();
       });
 
-      // Confirm Cart Order on WhatsApp
       document.getElementById("confirmWhatsAppOrderBtn").addEventListener("click", () => {
         const name = document.getElementById("custName").value.trim();
         const phoneCity = document.getElementById("custPhoneCity").value.trim();
@@ -1651,7 +1598,6 @@
         openWhatsApp(msg);
       });
 
-      // Quick WhatsApp Buttons
       const openStudioChat = () =>
         openWhatsApp("Hello Melting Moments Studio! I would like to inquire about custom sculptural design candles or gift hampers.");
       const commissionBtn = document.getElementById("customCommissionBtn");
