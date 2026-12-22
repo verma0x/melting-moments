@@ -6,6 +6,10 @@
   <title>Melting Moments | Sculptural &amp; Decorative Design Candle Studio</title>
   <meta name="description" content="Handcrafted sculptural design candles for modern home decor and bespoke gifting. Choose your wax shade and finish, and order directly on WhatsApp." />
 
+  <!-- Favicon & Apple Touch Icon -->
+  <link rel="icon" type="image/png" href="images/logo.png" />
+  <link rel="apple-touch-icon" href="images/logo.png" />
+
   <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -218,7 +222,14 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between py-3.5">
         <a href="#home" data-page-link="home" class="flex items-center gap-3 group focus:outline-none">
-          <div class="w-10 h-10 rounded-full bg-sand border border-terracotta/30 flex items-center justify-center text-terracotta shadow-xs transition-transform duration-300 group-hover:scale-105">
+          <div class="relative w-10 h-10 rounded-full bg-sand border border-terracotta/30 flex items-center justify-center text-terracotta shadow-xs overflow-hidden transition-transform duration-300 group-hover:scale-105">
+            <img
+              src="images/logo.png"
+              alt="Melting Moments logo"
+              class="w-full h-full object-cover"
+              onload="this.nextElementSibling.style.display='none'"
+              onerror="this.style.display='none'"
+            />
             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 3c0 2.2-2.2 3.6-2.2 5.4a2.2 2.2 0 004.4 0C14.2 6.6 12 5.2 12 3z" />
               <rect x="7" y="11" width="10" height="10" rx="2" />
@@ -297,7 +308,7 @@
               </h1>
 
               <p class="text-base sm:text-lg text-muted leading-relaxed max-w-xl">
-                Handcrafted sculptural candles, curated festive gift hampers, and artisanal chocolates — thoughtfully created to elevate warm spaces and personal gifting.
+                Handcrafted sculptural candles, curated festive gift hampers, and artisanal keepsakes — thoughtfully created to elevate warm spaces and personal gifting.
               </p>
 
               <div class="flex flex-col sm:flex-row gap-3.5 pt-2">
