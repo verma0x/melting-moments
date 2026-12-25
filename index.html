@@ -70,30 +70,18 @@
       transform: translateY(22px);
       transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .reveal.in-view {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    .reveal.in-view { opacity: 1; transform: translateY(0); }
 
-    #customModal {
-      opacity: 0;
-      transition: opacity 0.25s ease;
-    }
+    #customModal { opacity: 0; transition: opacity 0.25s ease; }
     #customModal.modal-open { opacity: 1; }
     #customModal .modal-panel {
       transform: scale(0.94) translateY(14px);
       opacity: 0;
       transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
     }
-    #customModal.modal-open .modal-panel {
-      transform: scale(1) translateY(0);
-      opacity: 1;
-    }
+    #customModal.modal-open .modal-panel { transform: scale(1) translateY(0); opacity: 1; }
 
-    #cartOverlay {
-      opacity: 0;
-      transition: opacity 0.25s ease;
-    }
+    #cartOverlay { opacity: 0; transition: opacity 0.25s ease; }
     #cartOverlay.cart-open { opacity: 1; }
     #cartOverlay .cart-panel {
       transform: translateX(100%);
@@ -101,10 +89,7 @@
     }
     #cartOverlay.cart-open .cart-panel { transform: translateX(0); }
 
-    .btn-shine {
-      position: relative;
-      overflow: hidden;
-    }
+    .btn-shine { position: relative; overflow: hidden; }
     .btn-shine::after {
       content: '';
       position: absolute;
@@ -118,9 +103,7 @@
     }
     .btn-shine:hover::after { left: 140%; }
 
-    .studio-card .card-visual {
-      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-    }
+    .studio-card .card-visual { transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
     .studio-card:hover .card-visual { transform: scale(1.07); }
 
     @keyframes waPulse {
@@ -197,7 +180,6 @@
         <nav class="hidden lg:flex items-center gap-7" aria-label="Primary Navigation">
           <a href="#home" data-page-link="home" class="nav-tab text-sm font-semibold text-terracotta transition-colors">Home</a>
 
-          <!-- Collection Dropdown -->
           <div class="relative group">
             <button type="button" class="nav-tab inline-flex items-center gap-1 text-sm font-medium text-muted hover:text-terracotta transition-colors py-2">
               <span>Shop</span>
@@ -293,7 +275,6 @@
         </div>
       </section>
 
-      <!-- CATEGORY OVERVIEW CARDS -->
       <section class="py-14 sm:py-20 bg-sand border-y border-charcoal/10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div class="reveal text-center max-w-2xl mx-auto mb-12">
@@ -377,7 +358,7 @@
               Sculptural Design Candles
             </h1>
             <p class="text-sm sm:text-base text-muted mt-2">
-              Click <strong>Customise &amp; Add</strong> on any piece to preview it live in your chosen wax colour and finish.
+              Click <strong>Customise &amp; Add</strong> on any piece to select quantity and order directly.
             </p>
           </div>
 
@@ -489,7 +470,7 @@
     <span class="hidden sm:inline text-sm font-semibold">WhatsApp Studio</span>
   </button>
 
-  <!-- ==================== INTERACTIVE DESIGN CUSTOMISER MODAL ==================== -->
+  <!-- ==================== CLEAN ITEM ORDER MODAL ==================== -->
   <div id="customModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-charcoal/60 backdrop-blur-xs overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-panel relative w-full max-w-2xl bg-ivory rounded-3xl shadow-2xl border border-charcoal/10 overflow-hidden my-8">
       <button type="button" id="closeModalBtn" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-ivory/90 hover:bg-sand text-charcoal flex items-center justify-center border border-charcoal/10 transition-colors" aria-label="Close modal">
@@ -497,72 +478,41 @@
       </button>
 
       <div class="grid grid-cols-1 md:grid-cols-12">
-        <div class="md:col-span-5 bg-sand p-6 flex flex-col items-center justify-between gap-4">
-          <div class="w-full text-center">
-            <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-muted">Live Wax Preview</span>
-          </div>
-
-          <div class="relative w-48 h-48 sm:w-52 sm:h-52 flex items-center justify-center">
-            <div id="modalSvgPreview" class="w-full h-full flex items-center justify-center transition-all duration-300"></div>
-          </div>
-
-          <div class="w-full bg-ivory rounded-2xl p-3.5 border border-gold/50 text-center shadow-xs">
-            <p class="text-[10px] uppercase tracking-[0.2em] text-muted">Gift Tag / Ribbon Note</p>
-            <p id="tagPreviewText" class="font-serif italic text-base text-charcoal mt-1 break-words">Handcrafted for You</p>
-            <p id="finishPreviewBadge" class="text-[11px] font-medium text-terracotta mt-1">Ivory Cream • Matte Smooth</p>
-          </div>
+        <!-- Left: Item Image -->
+        <div class="md:col-span-6 bg-sand flex items-center justify-center overflow-hidden min-h-[260px]">
+          <img id="modalItemImage" src="" alt="" class="w-full h-full object-cover" />
         </div>
 
-        <div class="md:col-span-7 p-6 space-y-4">
-          <div>
+        <!-- Right: Name, Qty, Add to Cart & WhatsApp Order -->
+        <div class="md:col-span-6 p-6 sm:p-7 flex flex-col justify-between gap-6">
+          <div class="space-y-2">
             <span id="modalCategory" class="text-[11px] font-bold uppercase tracking-widest text-terracotta"></span>
-            <h3 id="modalTitle" class="font-serif font-bold text-2xl sm:text-3xl text-charcoal leading-tight mt-0.5"></h3>
-            <p id="modalSpec" class="text-xs text-muted mt-1"></p>
+            <h3 id="modalTitle" class="font-serif font-bold text-3xl text-charcoal leading-tight"></h3>
+            <p id="modalSpec" class="text-xs text-muted leading-relaxed"></p>
           </div>
 
-          <div>
-            <div class="flex items-center justify-between mb-2">
-              <span class="text-xs font-semibold text-charcoal">Wax Shade</span>
-              <span id="selectedShadeName" class="text-xs font-medium text-terracotta">Ivory Cream</span>
-            </div>
-            <div id="shadeSwatches" class="flex flex-wrap gap-2.5"></div>
-          </div>
-
-          <div>
-            <span class="block text-xs font-semibold text-charcoal mb-2">Surface Finish</span>
-            <div id="finishPills" class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-              <button type="button" data-finish="Matte Smooth" data-extra="0" class="finish-pill px-3 py-2 rounded-xl text-xs font-semibold border border-charcoal bg-charcoal text-ivory transition-colors">Matte Smooth</button>
-              <button type="button" data-finish="Gold Leaf Accent" data-extra="50" class="finish-pill px-3 py-2 rounded-xl text-xs font-semibold border border-charcoal/15 bg-white text-charcoal hover:border-terracotta transition-colors">Gold Leaf (+₹50)</button>
-              <button type="button" data-finish="Pearl Shimmer" data-extra="40" class="finish-pill px-3 py-2 rounded-xl text-xs font-semibold border border-charcoal/15 bg-white text-charcoal hover:border-terracotta transition-colors">Pearl Shimmer (+₹40)</button>
-            </div>
-          </div>
-
-          <div>
-            <div class="flex items-center justify-between mb-1.5">
-              <label for="tagNoteInput" class="text-xs font-semibold text-charcoal">Gift Tag / Ribbon Note (Optional)</label>
-              <span id="tagCharCount" class="text-[11px] text-muted">0/40</span>
-            </div>
-            <input type="text" id="tagNoteInput" maxlength="40" placeholder='e.g., "Warm Wishes — Riya &amp; Arjun"' class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-charcoal/15 text-sm focus:outline-none focus:ring-2 focus:ring-terracotta/40" />
-          </div>
-
-          <div class="flex items-center justify-between pt-2 border-t border-charcoal/10">
-            <div class="flex items-center gap-2">
-              <span class="text-xs font-semibold text-muted">Qty:</span>
+          <div class="flex items-center justify-between py-4 border-y border-charcoal/10">
+            <div class="flex items-center gap-3">
+              <span class="text-xs font-semibold text-muted">Qty</span>
               <div class="inline-flex items-center rounded-full bg-white border border-charcoal/15">
-                <button type="button" id="modalQtyMinus" class="px-3 py-1 font-bold hover:text-terracotta">-</button>
-                <span id="modalQtyValue" class="px-2 text-sm font-semibold">1</span>
-                <button type="button" id="modalQtyPlus" class="px-3 py-1 font-bold hover:text-terracotta">+</button>
+                <button type="button" id="modalQtyMinus" class="px-3.5 py-1.5 font-bold hover:text-terracotta">-</button>
+                <span id="modalQtyValue" class="px-2.5 text-sm font-semibold">1</span>
+                <button type="button" id="modalQtyPlus" class="px-3.5 py-1.5 font-bold hover:text-terracotta">+</button>
               </div>
             </div>
             <div class="text-right">
               <p class="text-[11px] text-muted">Total</p>
-              <p id="modalTotalPrice" class="font-serif font-bold text-2xl text-charcoal">₹0</p>
+              <p id="modalTotalPrice" class="font-serif font-bold text-3xl text-charcoal">₹0</p>
             </div>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-            <button type="button" id="modalAddToCartBtn" class="btn-shine w-full py-3 rounded-full bg-terracotta hover:bg-terracotta-dark text-white text-sm font-semibold transition-colors shadow-sm">Add to Cart</button>
-            <button type="button" id="modalOrderWhatsAppBtn" class="w-full py-3 rounded-full bg-charcoal hover:bg-charcoal/90 text-ivory text-sm font-semibold transition-colors">Order This on WhatsApp</button>
+          <div class="space-y-2.5">
+            <button type="button" id="modalAddToCartBtn" class="btn-shine w-full py-3.5 rounded-full bg-terracotta hover:bg-terracotta-dark text-white text-sm font-semibold transition-colors shadow-sm">
+              Add to Cart
+            </button>
+            <button type="button" id="modalOrderWhatsAppBtn" class="w-full py-3.5 rounded-full bg-charcoal hover:bg-charcoal/90 text-ivory text-sm font-semibold transition-colors">
+              Order This on WhatsApp
+            </button>
           </div>
         </div>
       </div>
@@ -609,16 +559,6 @@
     const MELTING_MOMENTS_WHATSAPP = "917484040012";
     const IMG_DIR = "images/";
 
-    const WAX_SHADES = [
-      { name: "Ivory Cream", hex: "#F2E9DC", stroke: "#C9BDA9" },
-      { name: "Terracotta Clay", hex: "#C46D53", stroke: "#8E4732" },
-      { name: "Sage Mist", hex: "#9AA892", stroke: "#697562" },
-      { name: "Dusty Rose", hex: "#D4A5A5", stroke: "#9C6E6E" },
-      { name: "Butter Yellow", hex: "#EED68A", stroke: "#B89D4D" },
-      { name: "Charcoal Matte", hex: "#3A3633", stroke: "#1F1C1A" },
-      { name: "Pearl Marble", hex: "#E6E4E1", stroke: "#B5B0A8" }
-    ];
-
     const PRODUCTS = [
       {
         id: "celebration-cake",
@@ -627,8 +567,6 @@
         price: 99,
         dimensions: "Cake Candle",
         spec: "Handcrafted red base cake candle with rose accent",
-        shape: "peony",
-        defaultShade: "Dusty Rose",
         image: IMG_DIR + "WhatsApp Image 2026-12-24 at 17.35.09.jpeg"
       },
       {
@@ -638,8 +576,6 @@
         price: 99,
         dimensions: "Natural Shell",
         spec: "Natural coconut shell wax candle for warm decor",
-        shape: "lotus",
-        defaultShade: "Butter Yellow",
         image: IMG_DIR + "WhatsApp Image 2026-12-24 at 17.37.29.jpeg"
       },
       {
@@ -649,8 +585,6 @@
         price: 129,
         dimensions: "90 ml Glass",
         spec: "Hand-poured 90 ml marble glass votive candle",
-        shape: "silhouette",
-        defaultShade: "Terracotta Clay",
         image: IMG_DIR + "WhatsApp Image 2026-12-24 at 17.39.16.jpeg"
       },
       {
@@ -660,8 +594,6 @@
         price: 249,
         dimensions: "120 ml Glass",
         spec: "Beer glass candle with beer scent (120 ml)",
-        shape: "wave",
-        defaultShade: "Butter Yellow",
         image: IMG_DIR + "WhatsApp Image 2026-12-24 at 17.41.25.jpeg"
       },
       {
@@ -671,8 +603,6 @@
         price: 49,
         dimensions: "Single / Pack of 2",
         spec: "Floral clay diya candle",
-        shape: "peony",
-        defaultShade: "Terracotta Clay",
         image: IMG_DIR + "WhatsApp Image 2026-12-24 at 17.46.40.jpeg",
         variants: [
           { label: "Single Piece", price: 49 },
@@ -686,8 +616,6 @@
         price: 59,
         dimensions: "Single / Pack of 2",
         spec: "Handcrafted pastel clay diya candle",
-        shape: "lotus",
-        defaultShade: "Sage Mist",
         image: IMG_DIR + "WhatsApp Image 2026-12-24 at 17.51.10.jpeg",
         variants: [
           { label: "Single Piece", price: 59 },
@@ -696,7 +624,6 @@
       }
     ];
 
-    // Track selected variant index per product id
     const selectedVariantIndex = {};
     PRODUCTS.forEach((p) => { if (p.variants) selectedVariantIndex[p.id] = 0; });
 
@@ -781,31 +708,9 @@
       }
     ];
 
-    function getCandleSVG(shape, shadeObj, finish = "Matte Smooth") {
-      const fill = shadeObj.hex;
-      const stroke = shadeObj.stroke;
-      const goldOverlay = finish === "Gold Leaf Accent"
-        ? `<g opacity="0.85"><path d="M58 62 L70 56 L66 72 Z" fill="#D4AF37"/><path d="M126 112 L138 106 L132 124 Z" fill="#D4AF37"/></g>`
-        : "";
-      const pearlOverlay = finish === "Pearl Shimmer"
-        ? `<g opacity="0.55"><ellipse cx="82" cy="78" rx="14" ry="26" fill="#FFFFFF" transform="rotate(-18 82 78)"/></g>`
-        : "";
-      return `
-        <svg viewBox="0 0 200 185" class="w-full h-full drop-shadow-sm" aria-hidden="true">
-          <ellipse cx="100" cy="162" rx="48" ry="8" fill="#1F1C1A" opacity="0.08"/>
-          <line x1="100" y1="36" x2="100" y2="54" stroke="#4A423D" stroke-width="2.4" stroke-linecap="round"/>
-          <path d="M56 154 V92 A44 44 0 0 1 144 92 V154 Z" fill="${fill}" stroke="${stroke}" stroke-width="1.8"/>
-          ${goldOverlay}${pearlOverlay}
-        </svg>`;
-    }
-
     let activeCategory = "All";
     let searchQuery = "";
-    let currentProduct = null;
-    let currentUnitPrice = 0;
-    let currentVariantLabel = "";
-    let selectedShade = WAX_SHADES[0];
-    let selectedFinish = { name: "Matte Smooth", extra: 0 };
+    let modalItem = null;
     let modalQty = 1;
     let cart = [];
 
@@ -888,24 +793,14 @@
       empty.classList.add("hidden");
 
       grid.innerHTML = list.map((p, idx) => {
-        const shade = WAX_SHADES.find((s) => s.name === p.defaultShade) || WAX_SHADES[0];
         const activeVar = getActiveVariant(p);
         const activeIdx = selectedVariantIndex[p.id] || 0;
-        const fallbackSvg = getCandleSVG(p.shape, shade, "Matte Smooth").replace(/"/g, "&quot;");
-        const visual = p.image
-          ? `<img src="${p.image}" alt="${p.name}" loading="lazy" class="card-visual w-full h-full object-cover" onerror="this.outerHTML='<div class=\\'card-visual w-40 h-40\\'>${fallbackSvg}</div>'" />`
-          : `<div class="card-visual w-40 h-40">${getCandleSVG(p.shape, shade, "Matte Smooth")}</div>`;
-
         const optionsHtml = p.variants
           ? `<div class="mt-3">
                <label class="block text-[11px] font-semibold text-charcoal mb-1.5">Options</label>
                <div class="grid grid-cols-2 gap-2">
                  ${p.variants.map((v, vIdx) => `
-                   <button
-                     type="button"
-                     onclick="selectProductVariant('${p.id}', ${vIdx})"
-                     class="px-2.5 py-1.5 rounded-xl text-[11px] font-semibold border transition-colors ${vIdx === activeIdx ? "bg-charcoal text-ivory border-charcoal" : "bg-ivory text-charcoal border-charcoal/15 hover:border-terracotta"}"
-                   >
+                   <button type="button" onclick="selectProductVariant('${p.id}', ${vIdx})" class="px-2.5 py-1.5 rounded-xl text-[11px] font-semibold border transition-colors ${vIdx === activeIdx ? "bg-charcoal text-ivory border-charcoal" : "bg-ivory text-charcoal border-charcoal/15 hover:border-terracotta"}">
                      ${v.label} (₹${v.price})
                    </button>
                  `).join("")}
@@ -916,7 +811,7 @@
         return `
           <article class="studio-card reveal bg-sand/70 rounded-3xl border border-charcoal/10 overflow-hidden hover:shadow-lg hover:-translate-y-1 transition-all duration-300 flex flex-col" style="transition-delay: ${Math.min(idx * 55, 280)}ms;">
             <div class="relative aspect-[4/3] bg-ivory flex items-center justify-center border-b border-charcoal/5 overflow-hidden">
-              ${visual}
+              <img src="${p.image}" alt="${p.name}" loading="lazy" class="card-visual w-full h-full object-cover" onerror="this.style.display='none'" />
               <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-sand/90 text-[11px] font-semibold text-charcoal border border-charcoal/10">${activeVar.label}</span>
             </div>
             <div class="p-5 flex-1 flex flex-col justify-between gap-4">
@@ -931,8 +826,8 @@
                   <span class="font-serif font-bold text-2xl text-charcoal">₹${activeVar.price}</span>
                 </div>
                 <div class="grid grid-cols-1 gap-2">
-                  <button type="button" onclick="openCustomiser('${p.id}')" class="btn-shine w-full py-2.5 rounded-full bg-terracotta hover:bg-terracotta-dark text-white text-xs sm:text-sm font-semibold transition-colors">Customise &amp; Add</button>
-                  <button type="button" onclick="buyNowWhatsApp('${p.id}')" class="w-full py-2 rounded-full bg-ivory hover:bg-charcoal hover:text-ivory text-charcoal border border-charcoal/15 text-xs font-semibold transition-colors">Buy Now (WhatsApp)</button>
+                  <button type="button" onclick="openCustomiser('candle', '${p.id}')" class="btn-shine w-full py-2.5 rounded-full bg-terracotta hover:bg-terracotta-dark text-white text-xs sm:text-sm font-semibold transition-colors">Customise &amp; Add</button>
+                  <button type="button" onclick="buyNowWhatsApp('candle', '${p.id}')" class="w-full py-2 rounded-full bg-ivory hover:bg-charcoal hover:text-ivory text-charcoal border border-charcoal/15 text-xs font-semibold transition-colors">Buy Now (WhatsApp)</button>
                 </div>
               </div>
             </div>
@@ -963,8 +858,8 @@
           </div>
           <div class="px-6 sm:px-7 pb-6 sm:pb-7">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-3 border-t border-charcoal/10">
-              <button type="button" onclick="addSimpleItem('hamper', '${h.id}')" class="btn-shine w-full py-2.5 rounded-full bg-terracotta hover:bg-terracotta-dark text-white text-xs sm:text-sm font-semibold transition-colors">Add to Cart</button>
-              <button type="button" onclick="orderSimpleWhatsApp('hamper', '${h.id}')" class="w-full py-2.5 rounded-full bg-sand hover:bg-charcoal hover:text-ivory text-charcoal border border-charcoal/15 text-xs sm:text-sm font-semibold transition-colors">WhatsApp Order</button>
+              <button type="button" onclick="openCustomiser('hamper', '${h.id}')" class="btn-shine w-full py-2.5 rounded-full bg-terracotta hover:bg-terracotta-dark text-white text-xs sm:text-sm font-semibold transition-colors">Add to Cart</button>
+              <button type="button" onclick="buyNowWhatsApp('hamper', '${h.id}')" class="w-full py-2.5 rounded-full bg-sand hover:bg-charcoal hover:text-ivory text-charcoal border border-charcoal/15 text-xs sm:text-sm font-semibold transition-colors">WhatsApp Order</button>
             </div>
           </div>
         </article>
@@ -989,62 +884,61 @@
           </div>
           <div class="px-6 sm:px-7 pb-6 sm:pb-7">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-3 border-t border-charcoal/10">
-              <button type="button" onclick="addSimpleItem('chocolate', '${c.id}')" class="btn-shine w-full py-2.5 rounded-full bg-terracotta hover:bg-terracotta-dark text-white text-xs sm:text-sm font-semibold transition-colors">Add to Cart</button>
-              <button type="button" onclick="orderSimpleWhatsApp('chocolate', '${c.id}')" class="w-full py-2.5 rounded-full bg-sand hover:bg-charcoal hover:text-ivory text-charcoal border border-charcoal/15 text-xs sm:text-sm font-semibold transition-colors">WhatsApp Order</button>
+              <button type="button" onclick="openCustomiser('chocolate', '${c.id}')" class="btn-shine w-full py-2.5 rounded-full bg-terracotta hover:bg-terracotta-dark text-white text-xs sm:text-sm font-semibold transition-colors">Add to Cart</button>
+              <button type="button" onclick="buyNowWhatsApp('chocolate', '${c.id}')" class="w-full py-2.5 rounded-full bg-sand hover:bg-charcoal hover:text-ivory text-charcoal border border-charcoal/15 text-xs sm:text-sm font-semibold transition-colors">WhatsApp Order</button>
             </div>
           </div>
         </article>
       `).join("");
     }
 
-    window.addSimpleItem = function (type, id) {
-      const src = (type === "chocolate" ? CHOCOLATES : HAMPERS).find((x) => x.id === id);
-      if (!src) return;
-      cart.push({ id: src.id, name: src.name, shape: "lotus", shade: "Terracotta Clay", finish: type === "chocolate" ? "Chocolate Box" : "Gift Hamper", tagNote: "", unitPrice: src.price, qty: 1 });
-      saveCart();
-      showToast(`${src.name} added to cart!`);
-    };
-
-    window.orderSimpleWhatsApp = function (type, id) {
-      const src = (type === "chocolate" ? CHOCOLATES : HAMPERS).find((x) => x.id === id);
-      if (!src) return;
-      const priceLabel = src.pricePrefix ? `${src.pricePrefix}₹${src.price}` : `₹${src.price}`;
-      openWhatsApp(`Hello Melting Moments Studio!\n\nI would like to order:\n*Item:* ${src.name}\n*Price:* ${priceLabel}`);
-    };
-
-    window.buyNowWhatsApp = function (id) {
+    function resolveItem(type, id) {
+      if (type === "hamper") {
+        const h = HAMPERS.find((x) => x.id === id);
+        return h ? { id: h.id, name: h.name, category: "Gift Hamper", spec: h.items.join(" • "), price: h.price, image: h.image } : null;
+      }
+      if (type === "chocolate") {
+        const c = CHOCOLATES.find((x) => x.id === id);
+        return c ? { id: c.id, name: c.name, category: "Handmade Chocolates", spec: c.desc, price: c.price, image: c.image } : null;
+      }
       const p = PRODUCTS.find((x) => x.id === id);
-      if (!p) return;
-      const activeVar = getActiveVariant(p);
-      openWhatsApp(`Hello Melting Moments Studio!\n\nI would like to order:\n*Design:* ${p.name} (${activeVar.label})\n*Wax Colour:* ${p.defaultShade}\n*Price:* ₹${activeVar.price}`);
+      if (!p) return null;
+      const v = getActiveVariant(p);
+      const label = p.variants ? `${p.name} (${v.label})` : p.name;
+      return { id: p.id, name: label, category: p.category, spec: `${v.label} • ${p.spec}`, price: v.price, image: p.image };
+    }
+
+    window.buyNowWhatsApp = function (type, id) {
+      const item = resolveItem(type, id);
+      if (!item) return;
+      openWhatsApp(`Hello Melting Moments Studio!\n\nI would like to order:\n*Item:* ${item.name}\n*Price:* ₹${item.price}`);
     };
 
-    window.openCustomiser = function (id) {
-      const p = PRODUCTS.find((x) => x.id === id);
-      if (!p) return;
-      const activeVar = getActiveVariant(p);
-      currentProduct = p;
-      currentUnitPrice = activeVar.price;
-      currentVariantLabel = activeVar.label;
-      selectedShade = WAX_SHADES.find((s) => s.name === p.defaultShade) || WAX_SHADES[0];
-      selectedFinish = { name: "Matte Smooth", extra: 0 };
+    window.openCustomiser = function (type, id) {
+      const item = resolveItem(type, id);
+      if (!item) return;
+      modalItem = item;
       modalQty = 1;
-      document.getElementById("modalCategory").textContent = p.category;
-      document.getElementById("modalTitle").textContent = p.name;
-      document.getElementById("modalSpec").textContent = `${activeVar.label} • ${p.spec}`;
-      document.getElementById("tagNoteInput").value = "";
-      document.querySelectorAll(".finish-pill").forEach((btn, idx) => {
-        btn.className = idx === 0
-          ? "finish-pill px-3 py-2 rounded-xl text-xs font-semibold border border-charcoal bg-charcoal text-ivory transition-colors"
-          : "finish-pill px-3 py-2 rounded-xl text-xs font-semibold border border-charcoal/15 bg-white text-charcoal hover:border-terracotta transition-colors";
-      });
-      renderSwatches();
-      updateModalPreview();
+
+      const imgEl = document.getElementById("modalItemImage");
+      imgEl.src = item.image || "";
+      imgEl.alt = item.name;
+      document.getElementById("modalCategory").textContent = item.category;
+      document.getElementById("modalTitle").textContent = item.name;
+      document.getElementById("modalSpec").textContent = item.spec;
+      updateModalQtyUI();
+
       const modal = document.getElementById("customModal");
       modal.classList.remove("hidden");
       modal.classList.add("flex");
       requestAnimationFrame(() => modal.classList.add("modal-open"));
     };
+
+    function updateModalQtyUI() {
+      if (!modalItem) return;
+      document.getElementById("modalQtyValue").textContent = String(modalQty);
+      document.getElementById("modalTotalPrice").textContent = `₹${modalItem.price * modalQty}`;
+    }
 
     function closeCustomiser() {
       const modal = document.getElementById("customModal");
@@ -1062,31 +956,6 @@
       const overlay = document.getElementById("cartOverlay");
       overlay.classList.remove("cart-open");
       setTimeout(() => overlay.classList.add("hidden"), 260);
-    }
-
-    function renderSwatches() {
-      document.getElementById("shadeSwatches").innerHTML = WAX_SHADES.map((s) => `
-        <button type="button" title="${s.name}" onclick="selectWaxShade('${s.name}')" class="w-8 h-8 rounded-full transition-transform ${s.name === selectedShade.name ? "ring-2 ring-offset-2 ring-terracotta scale-110" : "ring-1 ring-charcoal/20 hover:scale-105"}" style="background-color: ${s.hex};"></button>
-      `).join("");
-    }
-
-    window.selectWaxShade = function (name) {
-      selectedShade = WAX_SHADES.find((s) => s.name === name) || WAX_SHADES[0];
-      renderSwatches();
-      updateModalPreview();
-    };
-
-    function updateModalPreview() {
-      if (!currentProduct) return;
-      const note = document.getElementById("tagNoteInput").value.trim();
-      const unitPrice = currentUnitPrice + selectedFinish.extra;
-      document.getElementById("selectedShadeName").textContent = selectedShade.name;
-      document.getElementById("modalSvgPreview").innerHTML = getCandleSVG(currentProduct.shape, selectedShade, selectedFinish.name);
-      document.getElementById("tagPreviewText").textContent = note || "Handcrafted for You";
-      document.getElementById("finishPreviewBadge").textContent = `${selectedShade.name} • ${selectedFinish.name}`;
-      document.getElementById("tagCharCount").textContent = `${document.getElementById("tagNoteInput").value.length}/40`;
-      document.getElementById("modalQtyValue").textContent = String(modalQty);
-      document.getElementById("modalTotalPrice").textContent = `₹${unitPrice * modalQty}`;
     }
 
     function renderCart() {
@@ -1108,30 +977,25 @@
 
       formEl.classList.remove("hidden");
       footerEl.classList.remove("hidden");
-      listEl.innerHTML = cart.map((item, idx) => {
-        const shadeObj = WAX_SHADES.find((s) => s.name === item.shade) || WAX_SHADES[0];
-        return `
-          <div class="p-3.5 rounded-2xl bg-white border border-charcoal/10 flex gap-3 items-center">
-            <div class="w-16 h-16 rounded-xl bg-sand p-1.5 shrink-0 flex items-center justify-center">${getCandleSVG(item.shape, shadeObj, item.finish)}</div>
-            <div class="flex-1 min-w-0">
-              <div class="flex items-start justify-between gap-2">
-                <h4 class="font-serif font-bold text-base text-charcoal truncate">${item.name}</h4>
-                <button type="button" onclick="removeCartItem(${idx})" class="text-muted hover:text-red-600 text-base leading-none">&times;</button>
+      listEl.innerHTML = cart.map((item, idx) => `
+        <div class="p-3.5 rounded-2xl bg-white border border-charcoal/10 flex gap-3 items-center">
+          <img src="${item.image || ""}" alt="${item.name}" class="w-16 h-16 rounded-xl bg-sand object-cover shrink-0" onerror="this.style.display='none'" />
+          <div class="flex-1 min-w-0">
+            <div class="flex items-start justify-between gap-2">
+              <h4 class="font-serif font-bold text-base text-charcoal truncate">${item.name}</h4>
+              <button type="button" onclick="removeCartItem(${idx})" class="text-muted hover:text-red-600 text-base leading-none">&times;</button>
+            </div>
+            <div class="flex items-center justify-between mt-2">
+              <div class="inline-flex items-center rounded-full bg-sand border border-charcoal/10 text-xs">
+                <button type="button" onclick="changeCartQty(${idx}, -1)" class="px-2.5 py-0.5 font-bold">-</button>
+                <span class="px-1.5 font-semibold">${item.qty}</span>
+                <button type="button" onclick="changeCartQty(${idx}, 1)" class="px-2.5 py-0.5 font-bold">+</button>
               </div>
-              <p class="text-[11px] text-muted">${item.shade} • ${item.finish}</p>
-              ${item.tagNote ? `<p class="text-[11px] text-terracotta font-medium truncate">Tag: "${item.tagNote}"</p>` : ""}
-              <div class="flex items-center justify-between mt-2">
-                <div class="inline-flex items-center rounded-full bg-sand border border-charcoal/10 text-xs">
-                  <button type="button" onclick="changeCartQty(${idx}, -1)" class="px-2.5 py-0.5 font-bold">-</button>
-                  <span class="px-1.5 font-semibold">${item.qty}</span>
-                  <button type="button" onclick="changeCartQty(${idx}, 1)" class="px-2.5 py-0.5 font-bold">+</button>
-                </div>
-                <span class="font-semibold text-sm text-charcoal">₹${item.unitPrice * item.qty}</span>
-              </div>
+              <span class="font-semibold text-sm text-charcoal">₹${item.unitPrice * item.qty}</span>
             </div>
           </div>
-        `;
-      }).join("");
+        </div>
+      `).join("");
     }
 
     window.changeCartQty = function (idx, delta) {
@@ -1209,43 +1073,18 @@
       document.getElementById("closeModalBtn").addEventListener("click", closeCustomiser);
       document.getElementById("customModal").addEventListener("click", (e) => { if (e.target.id === "customModal") closeCustomiser(); });
 
-      document.querySelectorAll(".finish-pill").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          selectedFinish = { name: btn.dataset.finish, extra: Number(btn.dataset.extra || 0) };
-          document.querySelectorAll(".finish-pill").forEach((b) => {
-            b.className = b.dataset.finish === selectedFinish.name
-              ? "finish-pill px-3 py-2 rounded-xl text-xs font-semibold border border-charcoal bg-charcoal text-ivory transition-colors"
-              : "finish-pill px-3 py-2 rounded-xl text-xs font-semibold border border-charcoal/15 bg-white text-charcoal hover:border-terracotta transition-colors";
-          });
-          updateModalPreview();
-        });
-      });
-
-      document.getElementById("tagNoteInput").addEventListener("input", updateModalPreview);
-      document.getElementById("modalQtyMinus").addEventListener("click", () => { if (modalQty > 1) { modalQty--; updateModalPreview(); } });
-      document.getElementById("modalQtyPlus").addEventListener("click", () => { modalQty++; updateModalPreview(); });
+      document.getElementById("modalQtyMinus").addEventListener("click", () => { if (modalQty > 1) { modalQty--; updateModalQtyUI(); } });
+      document.getElementById("modalQtyPlus").addEventListener("click", () => { modalQty++; updateModalQtyUI(); });
 
       document.getElementById("modalAddToCartBtn").addEventListener("click", () => {
-        if (!currentProduct) return;
-        const itemName = currentProduct.variants ? `${currentProduct.name} (${currentVariantLabel})` : currentProduct.name;
-        cart.push({
-          id: currentProduct.id,
-          name: itemName,
-          shape: currentProduct.shape,
-          shade: selectedShade.name,
-          finish: selectedFinish.name,
-          tagNote: document.getElementById("tagNoteInput").value.trim(),
-          unitPrice: currentUnitPrice + selectedFinish.extra,
-          qty: modalQty
-        });
-        saveCart(); closeCustomiser(); showToast(`${itemName} added to cart!`);
+        if (!modalItem) return;
+        cart.push({ id: modalItem.id, name: modalItem.name, image: modalItem.image, unitPrice: modalItem.price, qty: modalQty });
+        saveCart(); closeCustomiser(); showToast(`${modalItem.name} added to cart!`);
       });
 
       document.getElementById("modalOrderWhatsAppBtn").addEventListener("click", () => {
-        if (!currentProduct) return;
-        const note = document.getElementById("tagNoteInput").value.trim();
-        const unitPrice = currentUnitPrice + selectedFinish.extra;
-        openWhatsApp(`Hello Melting Moments Studio!\n\n*Custom Order*\n*Design:* ${currentProduct.name} (${currentVariantLabel})\n*Shade:* ${selectedShade.name}\n*Finish:* ${selectedFinish.name}\n*Tag:* ${note || "None"}\n*Qty:* ${modalQty}\n*Total:* ₹${unitPrice * modalQty}`);
+        if (!modalItem) return;
+        openWhatsApp(`Hello Melting Moments Studio!\n\n*Order Request*\n*Item:* ${modalItem.name}\n*Qty:* ${modalQty}\n*Total:* ₹${modalItem.price * modalQty}`);
       });
 
       document.getElementById("openCartBtn").addEventListener("click", openCartDrawer);
@@ -1262,7 +1101,7 @@
         let grandTotal = 0;
         const lines = cart.map((item, i) => {
           const lineTotal = item.unitPrice * item.qty; grandTotal += lineTotal;
-          return `${i + 1}. *${item.name}* (${item.shade}, ${item.finish}) × ${item.qty} = ₹${lineTotal}`;
+          return `${i + 1}. *${item.name}* × ${item.qty} = ₹${lineTotal}`;
         });
         openWhatsApp(`Hello Melting Moments Studio!\n\n${lines.join("\n")}\n\n*Total:* ₹${grandTotal}\n*Name:* ${name}\n*Phone/City:* ${phoneCity}\n*Address:* ${address}`);
       });
