@@ -467,7 +467,7 @@
     <svg class="w-5 h-5 shrink-0" fill="currentColor" viewBox="0 0 24 24">
       <path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.88 11.88 0 005.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.18-3.47-8.42z"/>
     </svg>
-    <span class="hidden sm:inline text-sm font-semibold">WhatsApp Studio</span>
+    <span class="hidden sm:inline text-sm font-semibold">Order Now</span>
   </button>
 
   <!-- ==================== CLEAN ITEM ORDER MODAL ==================== -->
@@ -911,7 +911,7 @@
     window.buyNowWhatsApp = function (type, id) {
       const item = resolveItem(type, id);
       if (!item) return;
-      openWhatsApp(`Hello Melting Moments Studio!\n\nI would like to order:\n*Item:* ${item.name}\n*Price:* ₹${item.price}`);
+      openWhatsApp(`Hello Melting Moments !\n\nI would like to order:\n*Item:* ${item.name}\n*Price:* ₹${item.price}`);
     };
 
     window.openCustomiser = function (type, id) {
