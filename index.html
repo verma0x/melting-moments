@@ -231,7 +231,7 @@
               </p>
               <div class="flex flex-col sm:flex-row gap-3.5 pt-1">
                 <a href="#candles" data-page-link="candles" class="btn-shine inline-flex items-center justify-center px-7 py-3.5 rounded-full bg-terracotta hover:bg-terracotta-dark text-white font-semibold text-sm transition-all shadow-sm hover:-translate-y-0.5">
-                  Explore Candle Works &rarr;
+                  Explore More &rarr;
                 </a>
                 <a href="#gift-hampers" data-page-link="gift-hampers" class="inline-flex items-center justify-center px-7 py-3.5 rounded-full bg-sand hover:bg-charcoal hover:text-ivory text-charcoal border border-charcoal/15 font-semibold text-sm transition-all">
                   Shop Gift Hampers
@@ -268,23 +268,30 @@
         </div>
       </section>
 
-      <!-- Kimirica-inspired Scent & Edit Strip -->
+      <!-- Catalogue Strip -->
       <section class="py-10 bg-sand border-y border-charcoal/10">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-5">
-          <div class="reveal bg-ivory rounded-2xl p-5 border border-charcoal/10">
-            <span class="text-[11px] font-bold uppercase tracking-widest text-terracotta">Edit 01</span>
-            <h2 class="font-serif font-bold text-2xl text-charcoal mt-1">With Scent &amp; Without Scent</h2>
-            <p class="text-xs text-muted mt-1">Choose aromatic pours or clean unscented decor across select designs.</p>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <button type="button" data-page-link="candles" class="reveal text-left bg-ivory rounded-2xl p-5 border border-charcoal/10 hover:shadow-md transition-all">
+              <span class="text-[11px] font-bold uppercase tracking-widest text-terracotta">Catalogue</span>
+              <h2 class="font-serif font-bold text-2xl text-charcoal mt-1">Sculptural Candles</h2>
+              <p class="text-xs text-muted mt-1">Scented, unscented, and multi-pack pours.</p>
+            </button>
+            <button type="button" data-page-link="gift-hampers" class="reveal text-left bg-ivory rounded-2xl p-5 border border-charcoal/10 hover:shadow-md transition-all" style="transition-delay: 80ms;">
+              <span class="text-[11px] font-bold uppercase tracking-widest text-terracotta">Catalogue</span>
+              <h2 class="font-serif font-bold text-2xl text-charcoal mt-1">Festive Gift Hampers</h2>
+              <p class="text-xs text-muted mt-1">Curated boxes from ₹699 to ₹1,099.</p>
+            </button>
+            <button type="button" data-page-link="chocolates" class="reveal text-left bg-ivory rounded-2xl p-5 border border-charcoal/10 hover:shadow-md transition-all" style="transition-delay: 160ms;">
+              <span class="text-[11px] font-bold uppercase tracking-widest text-terracotta">Catalogue</span>
+              <h2 class="font-serif font-bold text-2xl text-charcoal mt-1">Handmade Chocolates</h2>
+              <p class="text-xs text-muted mt-1">Artisanal gifting editions &amp; assortments.</p>
+            </button>
           </div>
-          <div class="reveal bg-ivory rounded-2xl p-5 border border-charcoal/10" style="transition-delay: 80ms;">
-            <span class="text-[11px] font-bold uppercase tracking-widest text-terracotta">Edit 02</span>
-            <h2 class="font-serif font-bold text-2xl text-charcoal mt-1">Festive &amp; Pack Editions</h2>
-            <p class="text-xs text-muted mt-1">Single pieces, Pack of 2, Pack of 6, and Small/Big sizing options.</p>
-          </div>
-          <div class="reveal bg-ivory rounded-2xl p-5 border border-charcoal/10" style="transition-delay: 160ms;">
-            <span class="text-[11px] font-bold uppercase tracking-widest text-terracotta">Edit 03</span>
-            <h2 class="font-serif font-bold text-2xl text-charcoal mt-1">Instant WhatsApp Checkout</h2>
-            <p class="text-xs text-muted mt-1">Add to your persistent cart or send a direct order in one tap.</p>
+          <div class="mt-8 text-center">
+            <a href="#candles" data-page-link="candles" class="inline-flex items-center justify-center px-7 py-3 rounded-full bg-charcoal hover:bg-terracotta text-ivory text-sm font-semibold transition-colors">
+              Explore More
+            </a>
           </div>
         </div>
       </section>
@@ -441,6 +448,63 @@
     const IMG_DIR = "images/";
 
     const PRODUCTS = [
+      // Purane candles (earlier catalog)
+      {
+        id: "celebration-cake",
+        name: "The Celebration Cake",
+        category: "Sculptural",
+        spec: "Handcrafted red base cake candle with rose accent",
+        image: IMG_DIR + "WhatsApp Image 2026-12-24 at 17.35.09.jpeg",
+        variants: [{ label: "Single Piece", price: 99 }]
+      },
+      {
+        id: "coconut-glow",
+        name: "Coconut Glow",
+        category: "Sculptural",
+        spec: "Natural coconut shell wax candle for warm decor",
+        image: IMG_DIR + "WhatsApp Image 2026-12-24 at 17.37.29.jpeg",
+        variants: [{ label: "Single Piece", price: 99 }]
+      },
+      {
+        id: "marble-glass-votive",
+        name: "Marble Glass Votive Candle",
+        category: "Studio Favorites",
+        spec: "Hand-poured 90 ml marble glass votive candle",
+        image: IMG_DIR + "WhatsApp Image 2026-12-24 at 17.39.16.jpeg",
+        variants: [{ label: "90 ml Glass", price: 129 }]
+      },
+      {
+        id: "golden-brew",
+        name: "Golden Brew",
+        category: "Studio Favorites",
+        spec: "Beer glass candle with beer scent (120 ml)",
+        image: IMG_DIR + "WhatsApp Image 2026-12-24 at 17.41.25.jpeg",
+        variants: [{ label: "120 ml Glass", price: 249 }]
+      },
+      {
+        id: "hibiscus-bloom",
+        name: "Hibiscus Bloom",
+        category: "Floral Forms",
+        spec: "Floral clay diya candle",
+        image: IMG_DIR + "WhatsApp Image 2026-12-24 at 17.46.40.jpeg",
+        variants: [
+          { label: "Single Piece", price: 49 },
+          { label: "Pack of 2", price: 99 }
+        ]
+      },
+      {
+        id: "peony-diya",
+        name: "Peony Blossom — Clay Diya Candle",
+        category: "Floral Forms",
+        spec: "Handcrafted pastel clay diya candle",
+        image: IMG_DIR + "WhatsApp Image 2026-12-24 at 17.51.10.jpeg",
+        variants: [
+          { label: "Single Piece", price: 59 },
+          { label: "Pack of 2", price: 109 }
+        ]
+      },
+
+      // Naye candles (latest 13 photos)
       {
         id: "mocha-bliss",
         name: "Mocha Bliss Candle",
@@ -737,175 +801,3 @@
         const h = HAMPERS.find((x) => x.id === id);
         return h ? { id: h.id, name: h.name, category: "Gift Hamper", spec: h.items.join(" • "), price: h.price, image: h.image } : null;
       }
-      if (type === "chocolate") {
-        const c = CHOCOLATES.find((x) => x.id === id);
-        return c ? { id: c.id, name: c.name, category: "Handmade Chocolates", spec: c.desc, price: c.price, image: c.image } : null;
-      }
-      const p = PRODUCTS.find((x) => x.id === id);
-      if (!p) return null;
-      const v = p.variants[selectedVariantIndex[p.id] || 0];
-      return { id: p.id, name: `${p.name} (${v.label})`, category: p.category, spec: p.spec, price: v.price, image: p.image };
-    }
-
-    window.buyNowWhatsApp = function (type, id) {
-      const item = resolveItem(type, id);
-      if (!item) return;
-      openWhatsApp(`Hello Melting Moments!\n\n*Item:* ${item.name}\n*Price:* ₹${item.price}`);
-    };
-
-    window.openCustomiser = function (type, id) {
-      const item = resolveItem(type, id);
-      if (!item) return;
-      modalItem = item;
-      modalQty = 1;
-      document.getElementById("modalItemImage").src = item.image;
-      document.getElementById("modalItemImage").alt = item.name;
-      document.getElementById("modalCategory").textContent = item.category;
-      document.getElementById("modalTitle").textContent = item.name;
-      document.getElementById("modalSpec").textContent = item.spec;
-      updateModalQtyUI();
-      const modal = document.getElementById("customModal");
-      modal.classList.remove("hidden"); modal.classList.add("flex");
-      requestAnimationFrame(() => modal.classList.add("modal-open"));
-    };
-
-    function updateModalQtyUI() {
-      if (!modalItem) return;
-      document.getElementById("modalQtyValue").textContent = String(modalQty);
-      document.getElementById("modalTotalPrice").textContent = `₹${modalItem.price * modalQty}`;
-    }
-
-    function closeCustomiser() {
-      const modal = document.getElementById("customModal");
-      modal.classList.remove("modal-open");
-      setTimeout(() => { modal.classList.add("hidden"); modal.classList.remove("flex"); }, 240);
-    }
-
-    function openCartDrawer() {
-      const o = document.getElementById("cartOverlay");
-      o.classList.remove("hidden"); requestAnimationFrame(() => o.classList.add("cart-open"));
-    }
-
-    function closeCartDrawer() {
-      const o = document.getElementById("cartOverlay");
-      o.classList.remove("cart-open"); setTimeout(() => o.classList.add("hidden"), 260);
-    }
-
-    function renderCart() {
-      const count = cart.reduce((s, i) => s + i.qty, 0);
-      const total = cart.reduce((s, i) => s + i.unitPrice * i.qty, 0);
-      document.getElementById("cartBadge").textContent = String(count);
-      document.getElementById("drawerCountText").textContent = `${count} ${count === 1 ? "item" : "items"}`;
-      document.getElementById("cartTotalAmount").textContent = `₹${total}`;
-      const listEl = document.getElementById("cartItemsList");
-      const formEl = document.getElementById("cartCustomerForm");
-      const footerEl = document.getElementById("cartFooter");
-      if (!cart.length) {
-        listEl.innerHTML = `<div class="text-center py-12"><p class="font-serif font-bold text-xl">Your cart is empty</p></div>`;
-        formEl.classList.add("hidden"); footerEl.classList.add("hidden"); return;
-      }
-      formEl.classList.remove("hidden"); footerEl.classList.remove("hidden");
-      listEl.innerHTML = cart.map((item, idx) => `
-        <div class="p-3.5 rounded-2xl bg-white border border-charcoal/10 flex gap-3 items-center">
-          <img src="${item.image}" alt="${item.name}" class="w-16 h-16 rounded-xl bg-sand object-cover shrink-0" />
-          <div class="flex-1 min-w-0">
-            <div class="flex items-start justify-between gap-2">
-              <h4 class="font-serif font-bold text-base truncate">${item.name}</h4>
-              <button type="button" onclick="removeCartItem(${idx})" class="text-muted hover:text-red-600 text-base">&times;</button>
-            </div>
-            <div class="flex items-center justify-between mt-2">
-              <div class="inline-flex items-center rounded-full bg-sand border border-charcoal/10 text-xs">
-                <button type="button" onclick="changeCartQty(${idx}, -1)" class="px-2.5 py-0.5 font-bold">-</button>
-                <span class="px-1.5 font-semibold">${item.qty}</span>
-                <button type="button" onclick="changeCartQty(${idx}, 1)" class="px-2.5 py-0.5 font-bold">+</button>
-              </div>
-              <span class="font-semibold text-sm">₹${item.unitPrice * item.qty}</span>
-            </div>
-          </div>
-        </div>
-      `).join("");
-    }
-
-    window.changeCartQty = function (idx, d) {
-      if (!cart[idx]) return;
-      cart[idx].qty += d;
-      if (cart[idx].qty <= 0) cart.splice(idx, 1);
-      saveCart();
-    };
-    window.removeCartItem = function (idx) { cart.splice(idx, 1); saveCart(); };
-
-    function showPage(pageId) {
-      const valid = ["home", "candles", "gift-hampers", "chocolates"];
-      const target = valid.includes(pageId) ? pageId : "home";
-      document.querySelectorAll(".page-view").forEach((v) => v.classList.toggle("active", v.id === `page-${target}`));
-      document.querySelectorAll(".nav-tab").forEach((t) => {
-        if (!t.dataset.pageLink) return;
-        t.className = t.dataset.pageLink === target ? "nav-tab text-sm font-semibold text-terracotta" : "nav-tab text-sm font-medium text-muted hover:text-terracotta";
-      });
-      if (window.location.hash !== `#${target}`) history.replaceState(null, "", `#${target}`);
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    document.addEventListener("DOMContentLoaded", () => {
-      document.getElementById("yearNow").textContent = new Date().getFullYear();
-      initHeroDust(); initScrollReveal(); renderProducts(); renderHampers(); renderChocolates(); renderCart();
-
-      const h = window.location.hash.replace("#", "");
-      if (["home", "candles", "gift-hampers", "chocolates"].includes(h)) showPage(h);
-
-      document.querySelectorAll("[data-page-link]").forEach((el) => el.addEventListener("click", (e) => {
-        e.preventDefault(); showPage(el.dataset.pageLink); document.getElementById("mobileMenu").classList.add("hidden");
-      }));
-
-      document.getElementById("mobileMenuBtn").addEventListener("click", () => {
-        const hidden = document.getElementById("mobileMenu").classList.toggle("hidden");
-        document.getElementById("menuIconOpen").classList.toggle("hidden", !hidden);
-        document.getElementById("menuIconClose").classList.toggle("hidden", hidden);
-      });
-
-      document.querySelectorAll(".filter-pill").forEach((btn) => btn.addEventListener("click", () => {
-        activeCategory = btn.dataset.category;
-        document.querySelectorAll(".filter-pill").forEach((b) => {
-          b.className = b.dataset.category === activeCategory ? "filter-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-charcoal text-ivory" : "filter-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-sand text-charcoal hover:bg-charcoal/10";
-        });
-        renderProducts();
-      }));
-
-      document.getElementById("searchInput").addEventListener("input", (e) => { searchQuery = e.target.value.trim(); renderProducts(); });
-      document.getElementById("closeModalBtn").addEventListener("click", closeCustomiser);
-      document.getElementById("customModal").addEventListener("click", (e) => { if (e.target.id === "customModal") closeCustomiser(); });
-      document.getElementById("modalQtyMinus").addEventListener("click", () => { if (modalQty > 1) { modalQty--; updateModalQtyUI(); } });
-      document.getElementById("modalQtyPlus").addEventListener("click", () => { modalQty++; updateModalQtyUI(); });
-
-      document.getElementById("modalAddToCartBtn").addEventListener("click", () => {
-        if (!modalItem) return;
-        cart.push({ id: modalItem.id, name: modalItem.name, image: modalItem.image, unitPrice: modalItem.price, qty: modalQty });
-        saveCart(); closeCustomiser(); showToast(`${modalItem.name} added to cart!`);
-      });
-
-      document.getElementById("modalOrderWhatsAppBtn").addEventListener("click", () => {
-        if (!modalItem) return;
-        openWhatsApp(`Hello Melting Moments!\n\n*Item:* ${modalItem.name}\n*Qty:* ${modalQty}\n*Total:* ₹${modalItem.price * modalQty}`);
-      });
-
-      document.getElementById("openCartBtn").addEventListener("click", openCartDrawer);
-      document.getElementById("closeCartBtn").addEventListener("click", closeCartDrawer);
-      document.getElementById("cartOverlay").addEventListener("click", (e) => { if (e.target.id === "cartOverlay") closeCartDrawer(); });
-
-      document.getElementById("confirmWhatsAppOrderBtn").addEventListener("click", () => {
-        const name = document.getElementById("custName").value.trim();
-        const phoneCity = document.getElementById("custPhoneCity").value.trim();
-        const address = document.getElementById("custAddress").value.trim();
-        const err = document.getElementById("cartFormError");
-        if (!name || !phoneCity || !address) { err.textContent = "Please fill in Name, Phone/City, and Delivery Address."; err.classList.remove("hidden"); return; }
-        err.classList.add("hidden");
-        let total = 0;
-        const lines = cart.map((i, idx) => { const lt = i.unitPrice * i.qty; total += lt; return `${idx + 1}. *${i.name}* × ${i.qty} = ₹${lt}`; });
-        openWhatsApp(`Hello Melting Moments!\n\n${lines.join("\n")}\n\n*Total:* ₹${total}\n*Name:* ${name}\n*Phone/City:* ${phoneCity}\n*Address:* ${address}`);
-      });
-
-      document.getElementById("floatingWhatsAppBtn").addEventListener("click", () => openWhatsApp("Hello Melting Moments! I would like to place an order."));
-    });
-  </script>
-</body>
-</html>
